@@ -9,7 +9,7 @@
       --bg: #f1f5f9;
       --card: #ffffff;
       --text: #0f172a;
-      --muted: #64748b;
+      --muted: #475569;
       --primary: #d97706;
       --primary-light: #fef3c7;
       --border: #cbd5e1;
@@ -29,7 +29,7 @@
       background-size: cover;
       background-position: center;
       color: #fff;
-      padding: 42px 20px 36px;
+      padding: 44px 20px 38px;
       text-align: center;
       position: relative;
     }
@@ -38,27 +38,27 @@
       margin: 0 auto;
     }
     .brand-logo {
-      width: 86px;
-      height: 86px;
-      border-radius: 18px;
+      width: 90px;
+      height: 90px;
+      border-radius: 20px;
       object-fit: cover;
       margin: 0 auto 14px;
       display: block;
-      border: 2px solid rgba(255, 255, 255, 0.35);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+      border: 2px solid rgba(255, 255, 255, 0.4);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
       background: #fff;
     }
     header h1 {
-      font-size: 1.85rem;
+      font-size: 1.9rem;
       font-weight: 800;
       letter-spacing: -0.02em;
-      text-shadow: 0 2px 8px rgba(0,0,0,0.35);
+      text-shadow: 0 2px 8px rgba(0,0,0,0.4);
     }
     header p {
-      font-size: 0.96rem;
-      color: rgba(255, 255, 255, 0.9);
+      font-size: 0.98rem;
+      color: rgba(255, 255, 255, 0.92);
       margin-top: 6px;
-      text-shadow: 0 1px 4px rgba(0,0,0,0.35);
+      text-shadow: 0 1px 4px rgba(0,0,0,0.4);
     }
 
     /* STICKY ARAMA VE KATEGORİLER */
@@ -66,7 +66,7 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(255, 255, 255, 0.96);
+      background: rgba(255, 255, 255, 0.97);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid #e2e8f0;
       padding: 12px 16px;
@@ -107,7 +107,6 @@
       font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s;
     }
     .tab-btn.active {
       background: var(--primary);
@@ -115,132 +114,175 @@
       border-color: var(--primary);
     }
 
-    /* LİSTE VE KARTLAR (MASAÜSTÜ VARSAYILAN) */
+    /* LİSTE VE KARTLAR */
     .container {
       max-width: 720px;
       margin: 18px auto 0;
       padding: 0 16px;
     }
     .cat-title {
-      font-size: 1.2rem;
+      font-size: 1.25rem;
       font-weight: 800;
-      margin: 26px 0 14px;
+      margin: 28px 0 14px;
       padding-left: 12px;
       border-left: 4px solid var(--primary);
       color: #0f172a;
     }
+
+    /* MASAÜSTÜ GRID DÜZENİ (>= 640px) */
     .item-card {
       background: var(--card);
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 16px;
-      display: flex;
-      gap: 16px;
-      align-items: center;
-      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+      padding: 18px;
+      margin-bottom: 18px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      grid-template-areas:
+        "header img"
+        "desc   img"
+        "price  img";
+      column-gap: 18px;
+      align-items: start;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
     }
-    .item-card.out-of-stock { opacity: 0.6; }
-    .item-info { flex: 1; min-width: 0; }
+    .item-card.no-img {
+      grid-template-columns: 1fr;
+      grid-template-areas:
+        "header"
+        "desc"
+        "price";
+    }
+    .item-card.out-of-stock {
+      background: #f8fafc;
+      border-color: #e2e8f0;
+    }
+    .item-card.out-of-stock .item-name,
+    .item-card.out-of-stock .item-desc,
+    .item-card.out-of-stock .price-row {
+      opacity: 0.55;
+    }
+    .item-card.out-of-stock .item-img {
+      opacity: 0.45;
+      filter: grayscale(100%);
+      cursor: not-allowed;
+    }
+
     .item-header {
+      grid-area: header;
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .item-name {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: #0f172a;
+      display: block;
+    }
+    .badges {
+      display: flex;
+      gap: 6px;
       flex-wrap: wrap;
     }
-    .item-name { font-size: 1.06rem; font-weight: 700; color: var(--text); }
-    .badges { display: flex; gap: 6px; flex-wrap: wrap; }
     .badge-out {
-      font-size: 0.74rem;
-      background: #fee2e2;
-      color: #b91c1c;
-      padding: 3px 8px;
+      font-size: 0.76rem;
+      background: #dc2626;
+      color: #ffffff;
+      padding: 3px 10px;
       border-radius: 6px;
       font-weight: 700;
+      letter-spacing: 0.02em;
     }
     .badge-promo {
-      font-size: 0.74rem;
-      background: #dcfce7;
-      color: #15803d;
-      border: 1px solid #86efac;
-      padding: 2px 8px;
+      font-size: 0.76rem;
+      background: #16a34a;
+      color: #ffffff;
+      padding: 3px 10px;
       border-radius: 6px;
       font-weight: 700;
     }
     .item-desc {
-      font-size: 0.88rem;
+      grid-area: desc;
+      font-size: 0.9rem;
       color: var(--muted);
-      margin-top: 6px;
+      margin-bottom: 12px;
+      display: block;
     }
     .price-row {
+      grid-area: price;
       display: flex;
       align-items: center;
       gap: 10px;
-      margin-top: 12px;
       flex-wrap: wrap;
     }
     .item-price {
       display: inline-block;
-      font-size: 1rem;
+      font-size: 1.02rem;
       font-weight: 800;
-      color: var(--primary);
+      color: #b45309;
       background: var(--primary-light);
-      padding: 4px 12px;
+      padding: 5px 12px;
       border-radius: 8px;
     }
     .item-price.promo-price {
       color: #15803d;
       background: #dcfce7;
+      border: 1px solid #86efac;
     }
     .old-price {
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       color: #94a3b8;
       text-decoration: line-through;
       font-weight: 600;
     }
     .item-img {
-      width: 96px;
-      height: 96px;
+      grid-area: img;
+      width: 104px;
+      height: 104px;
       border-radius: 12px;
       object-fit: cover;
-      flex-shrink: 0;
-      border: 1px solid #e2e8f0;
+      border: 1px solid #cbd5e1;
       cursor: zoom-in;
-      transition: transform 0.15s;
+      align-self: center;
     }
-    .item-img:active { transform: scale(0.97); }
 
     /* MOBİL AFİŞ DÜZENİ (< 640px) */
     @media (max-width: 639px) {
       .item-card {
-        flex-direction: column;
-        align-items: stretch;
+        grid-template-columns: 1fr;
+        grid-template-areas:
+          "header"
+          "img"
+          "desc"
+          "price";
         padding: 16px;
-        margin-bottom: 22px;
-        border: 1.5px solid #cbd5e1;
-        box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+        margin-bottom: 24px;
+        border: 1.5px solid #94a3b8;
+        box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
       }
-      .item-info { display: contents; }
-      .item-header { order: 1; margin-bottom: 10px; }
-      .item-name { font-size: 1.12rem; }
+      .item-header {
+        margin-bottom: 12px;
+      }
+      .item-name {
+        font-size: 1.15rem;
+      }
       .item-img {
-        order: 2;
         width: 100%;
-        height: 215px;
+        height: 220px;
         border-radius: 12px;
         margin-bottom: 12px;
       }
       .item-desc {
-        order: 3;
-        margin-top: 0;
-        font-size: 0.92rem;
+        font-size: 0.93rem;
+        margin-bottom: 14px;
       }
       .price-row {
-        order: 4;
-        margin-top: 14px;
         padding-top: 12px;
-        border-top: 1px dashed #e2e8f0;
+        border-top: 1px dashed #cbd5e1;
       }
     }
 
@@ -281,7 +323,7 @@
       height: 38px;
       border-radius: 50%;
       border: none;
-      background: rgba(15, 23, 42, 0.8);
+      background: rgba(15, 23, 42, 0.85);
       color: #fff;
       font-size: 1.25rem;
       font-weight: bold;
@@ -357,28 +399,25 @@
 
   function indirimOraniHesapla(normal, indirimli) {
     const n = parseFloat(String(normal).replace(/[^0-9.,]/g, "").replace(",", "."));
-    const i = parseFloat(String(indirimli).replace(/[^0-9.,]/g, "").replace(",", "."));
-    if (n > 0 && i > 0 && i < n) {
-      const yuzde = Math.round(((n - i) / n) * 100);
-      if (yuzde > 0) return "%" + yuzde + " İndirim";
-    }
-    return "Kampanya";
-  }
-
-  async function menuyuYukle() {
-    try {
-      const res = await fetch("menu.json?v=" + Date.now());
-      if (!res.ok) throw new Error("Menü okunamadı.");
-      menuVerisi = await res.json();
-
-      document.title = menuVerisi.restoranAdi || "Dijital Menü";
-      document.getElementById("restoran-adi").textContent = menuVerisi.restoranAdi || "Menü";
-      document.getElementById("restoran-aciklama").textContent = menuVerisi.aciklama || "";
-
+const i = parseFloat(String(indirimli).replace(/[^0-9.,]/g, "").replace(",", "."));
+if (n > 0 && i > 0 && i < n) {
+const yuzde = Math.round(((n - i) / n) * 100);
+if (yuzde > 0) return "%" + yuzde + " İndirim";
+}
+return "Kampanya";
+}
+async function menuyuYukle() {
+try {
+const res = await fetch("menu.json?v=" + Date.now(), { cache: "no-store" });
+if (!res.ok) throw new Error("Menü okunamadı.");
+menuVerisi = await res.json();
+document.title = menuVerisi.restoranAdi || "Dijital Menü";
+document.getElementById("restoran-adi").textContent = menuVerisi.restoranAdi || "Menü";
+document.getElementById("restoran-aciklama").textContent = menuVerisi.aciklama || "";
 // Logo ayarı
 const logoEl = document.getElementById("restoran-logo");
 if (menuVerisi.logo && menuVerisi.logo.trim() !== "") {
-logoEl.src = menuVerisi.logo;
+logoEl.src = menuVerisi.logo + "?v=" + Date.now();
 logoEl.style.display = "block";
 } else {
 logoEl.style.display = "none";
@@ -389,8 +428,9 @@ const renk = menuVerisi.bannerRenk || "#0f172a";
 const opaklik = menuVerisi.bannerOpaklik !== undefined ? Number(menuVerisi.bannerOpaklik) / 100 : 0.75;
 const rgba = hexToRgba(renk, opaklik);
 if (menuVerisi.bannerGorsel && menuVerisi.bannerGorsel.trim() !== "") {
-headerEl.style.backgroundImage = "linear-gradient(" + rgba + ", " + rgba + "), url('" + menuVerisi.bannerGorsel + "')";
+headerEl.style.backgroundImage = "linear-gradient(" + rgba + ", " + rgba + "), url('" + menuVerisi.bannerGorsel + "?v=" + Date.now() + "')";
 } else {
+headerEl.style.backgroundImage = "none";
 headerEl.style.backgroundColor = renk;
 }
 sekmeleriOlustur();
@@ -453,54 +493,83 @@ baslik.className = "cat-title";
 baslik.textContent = u.kategori;
 listeEl.appendChild(baslik);
 }
-const card = document.createElement("div");
-card.className = "item-card" + (u.stokta === false ? " out-of-stock" : "");
-const indirimliMi = u.indirimliFiyat && u.indirimliFiyat.trim() !== "";
+const gorselVar = u.gorsel && u.gorsel.trim() !== "";
+const tukendiMi = u.stokta === false;
+const indirimliMi = !tukendiMi && u.indirimliFiyat && String(u.indirimliFiyat).trim() !== "";
 const aktifFiyat = indirimliMi ? u.indirimliFiyat : u.fiyat;
-let badgesHtml = '';
+const card = document.createElement("div");
+card.className = "item-card" + (tukendiMi ? " out-of-stock" : "") + (!gorselVar ? " no-img" : "");
+// 1. Başlık ve Rozetler
+const headerDiv = document.createElement("div");
+headerDiv.className = "item-header";
+const nameDiv = document.createElement("div");
+nameDiv.className = "item-name";
+nameDiv.textContent = u.ad;
+headerDiv.appendChild(nameDiv);
+const badgesDiv = document.createElement("div");
+badgesDiv.className = "badges";
 if (indirimliMi) {
-badgesHtml += '🔥 ' + indirimOraniHesapla(u.fiyat, u.indirimliFiyat) + '';
+const promoSpan = document.createElement("span");
+promoSpan.className = "badge-promo";
+promoSpan.textContent = "🔥 " + indirimOraniHesapla(u.fiyat, u.indirimliFiyat);
+badgesDiv.appendChild(promoSpan);
 }
-if (u.stokta === false) {
-badgesHtml += 'Tükendi';
+if (tukendiMi) {
+const outSpan = document.createElement("span");
+outSpan.className = "badge-out";
+outSpan.textContent = "TÜKENDİ";
+badgesDiv.appendChild(outSpan);
 }
-badgesHtml += '';
-let fiyatHtml = '';
-if (indirimliMi) {
-fiyatHtml += '' + u.fiyat + '';
-fiyatHtml += '' + u.indirimliFiyat + '';
-} else {
-fiyatHtml += '' + u.fiyat + '';
+if (badgesDiv.children.length > 0) {
+headerDiv.appendChild(badgesDiv);
 }
-fiyatHtml += '';
-const infoDiv = document.createElement("div");
-infoDiv.className = "item-info";
-infoDiv.innerHTML =
-'' +
-'' + u.ad + '' +
-badgesHtml +
-'' +
-(u.aciklama ? '' + u.aciklama + '' : '') +
-fiyatHtml;
-card.appendChild(infoDiv);
-if (u.gorsel && u.gorsel.trim() !== "") {
+card.appendChild(headerDiv);
+// 2. Görsel (Varsa)
+if (gorselVar) {
 const img = document.createElement("img");
 img.className = "item-img";
 img.src = u.gorsel;
 img.alt = u.ad;
 img.loading = "lazy";
+if (!tukendiMi) {
 img.onclick = function () {
 modalAc(u.gorsel, u.ad, aktifFiyat);
 };
+}
 card.appendChild(img);
 }
+// 3. Açıklama (Varsa)
+if (u.aciklama && u.aciklama.trim() !== "") {
+const descDiv = document.createElement("div");
+descDiv.className = "item-desc";
+descDiv.textContent = u.aciklama;
+card.appendChild(descDiv);
+}
+// 4. Fiyat Satırı
+const priceRow = document.createElement("div");
+priceRow.className = "price-row";
+if (indirimliMi) {
+const oldSpan = document.createElement("span");
+oldSpan.className = "old-price";
+oldSpan.textContent = u.fiyat;
+priceRow.appendChild(oldSpan);
+const newSpan = document.createElement("span");
+newSpan.className = "item-price promo-price";
+newSpan.textContent = u.indirimliFiyat;
+priceRow.appendChild(newSpan);
+} else {
+const priceSpan = document.createElement("span");
+priceSpan.className = "item-price";
+priceSpan.textContent = u.fiyat;
+priceRow.appendChild(priceSpan);
+}
+card.appendChild(priceRow);
 listeEl.appendChild(card);
 }
 gosterilenAdet = hedef;
 const sentinel = document.getElementById("scroll-sentinel");
 sentinel.style.display = gosterilenAdet < filtrelenmisListe.length ? "block" : "none";
 }
-// Infinite Scroll Gözlemcisi
 const observer = new IntersectionObserver(function (entries) {
 if (entries[0].isIntersecting && gosterilenAdet < filtrelenmisListe.length) {
 sonrakiPartiyiCiz(ARTIS_ADET);
