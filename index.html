@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dijital Menü</title>
+    <style>
+        :root {
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #0f172a;
+            --muted: #64748b;
+            --primary: #d97706;
+            --primary-light: #fef3c7;
+            --border: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+            padding-bottom: 40px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            color: #fff;
+            padding: 28px 20px 22px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        header p {
+            font-size: 0.9rem;
+            color: #cbd5e1;
+            margin-top: 6px;
+        }
+
+        .sticky-nav {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 16px;
+        }
+
+        .search-box {
+            max-width: 680px;
+            margin: 0 auto 10px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 0.95rem;
+            background: #f1f5f9;
+            outline: none;
+        }
+
+        .search-box input:focus {
+            background: #fff;
+            border-color: var(--primary);
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            max-width: 680px;
+            margin: 0 auto;
+            scrollbar-width: none;
+        }
+
+        .tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .tab-btn {
+            white-space: nowrap;
+            padding: 8px 16px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            background: #fff;
+            color: var(--text);
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        .container {
+            max-width: 680px;
+            margin: 18px auto 0;
+            padding: 0 16px;
+        }
+
+        .cat-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin: 22px 0 12px;
+            padding-left: 10px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .item-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 14px;
+            margin-bottom: 12px;
+            display: flex;
+            gap: 14px;
+            align-items: center;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+        }
+
+        .item-card.out-of-stock {
+            opacity: 0.6;
+        }
+
+        .item-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .item-name {
+            font-size: 1.02rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .badge-out {
+            font-size: 0.72rem;
+            background: #fee2e2;
+            color: #b91c1c;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .item-desc {
+            font-size: 0.86rem;
+            color: var(--muted);
+            margin-top: 4px;
+        }
+
+        .item-price {
+            display: inline-block;
+            margin-top: 10px;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--primary);
+            background: var(--primary-light);
+            padding: 3px 10px;
+            border-radius: 8px;
+        }
+
+        .item-img {
+            width: 88px;
+            height: 88px;
+            border-radius: 10px;
+            object-fit: cover;
+            flex-shrink: 0;
+            border: 1px solid var(--border);
+        }
+
+        .empty-msg {
+            text-align: center;
+            color: var(--muted);
+            padding: 40px 10px;
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1 id="restoran-adi">Menü Yükleniyor...</h1>
+        <p id="restoran-aciklama"></p>
+    </header>
+
+    <div class="sticky-nav">
+        <div class="search-box">
+            <input type="text" id="arama" placeholder="🔍 Menüde ürün veya içerik ara..." oninput="filtrele()" />
+        </div>
+        <div class="tabs" id="kategori-tabs"></div>
+    </div>
+
+    <div class="container" id="menu-listesi"></div>
+
+    <script>
+        let menuVerisi = { restoranAdi: "", aciklama: "", kategoriler: [], urunler: [] };
+        let seciliKategori = "Tümü";
+
+        async function menuyuYukle() {
+            try {
+                const res = await fetch("menu.json?v=" + Date.now());
+                if (!res.ok) throw new Error("Menü verisi okunamadı.");
+                menuVerisi = await res.json();
+
+                document.title = menuVerisi.restoranAdi || "Dijital Menü";
+                document.getElementById("restoran-adi").textContent = menuVerisi.restoranAdi || "Menü";
+                document.getElementById("restoran-aciklama").textContent = menuVerisi.aciklama || "";
+
+                sekmeleriOlustur();
+                filtrele();
+            } catch (err) {
+                document.getElementById("menu-listesi").innerHTML =
+                    '<div class="empty-msg">Menü şu anda yüklenemiyor. Lütfen sayfayı yenileyin.</div>';
+            }
+        }
+
+        function sekmeleriOlustur() {
+            const tabsEl = document.getElementById("kategori-tabs");
+            const tumKategoriler = ["Tümü"].concat(menuVerisi.kategoriler || []);
+            tabsEl.innerHTML = "";
+
+            tumKategoriler.forEach(function (kat) {
+                const btn = document.createElement("button");
+                btn.className = "tab-btn" + (kat === seciliKategori ? " active" : "");
+                btn.textContent = kat;
+                btn.onclick = function () {
+                    seciliKategori = kat;
+                    sekmeleriOlustur();
+                    filtrele();
+                };
+                tabsEl.appendChild(btn);
+            });
+        }
+
+        function filtrele() {
+            const aranan = document.getElementById("arama").value.toLowerCase().trim();
+            const listeEl = document.getElementById("menu-listesi");
+            listeEl.innerHTML = "";
+
+            const urunler = menuVerisi.urunler || [];
+            const kategoriler = seciliKategori === "Tümü" ? (menuVerisi.kategoriler || []) : [seciliKategori];
+            let toplamGosterilen = 0;
+
+            kategoriler.forEach(function (kat) {
+                const katUrunleri = urunler.filter(function (u) {
+                    const katUygun = u.kategori === kat;
+                    const aramaUygun = !aranan ||
+                        (u.ad && u.ad.toLowerCase().includes(aranan)) ||
+                        (u.aciklama && u.aciklama.toLowerCase().includes(aranan));
+                    return katUygun && aramaUygun;
+                });
+
+                if (katUrunleri.length > 0) {
+                    const baslik = document.createElement("h2");
+                    baslik.className = "cat-title";
+                    baslik.textContent = kat;
+                    listeEl.appendChild(baslik);
+
+                    katUrunleri.forEach(function (u) {
+                        toplamGosterilen++;
+                        const card = document.createElement("div");
+                        card.className = "item-card" + (u.stokta === false ? " out-of-stock" : "");
+
+                        let gorselHtml = "";
+                        if (u.gorsel && u.gorsel.trim() !== "") {
+                            gorselHtml = '<img class="item-img" src="' + u.gorsel + '" alt="' + u.ad + '" loading="lazy" />';
+                        }
+
+                        const stokBadge = u.stokta === false ? '<span class="badge-out">Tükendi</span>' : "";
+
+                        card.innerHTML =
+                            '<div class="item-info">' +
+                            '<div class="item-header">' +
+                            '<div class="item-name">' + u.ad + '</div>' +
+                            stokBadge +
+                            '</div>' +
+                            (u.aciklama ? '<div class="item-desc">' + u.aciklama + '</div>' : '') +
+                            '<div class="item-price">' + u.fiyat + '</div>' +
+                            '</div>' +
+                            gorselHtml;
+
+                        listeEl.appendChild(card);
+                    });
+                }
+            });
+
+            if (toplamGosterilen === 0) {
+                listeEl.innerHTML = '<div class="empty-msg">Aramanıza uygun ürün bulunamadı.</div>';
+            }
+        }
+
+        menuyuYukle();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menü Yönetim Paneli</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f1f5f9; color: #0f172a; padding: 16px; padding-bottom: 60px; }
+    .wrap { max-width: 720px; margin: 0 auto; }
+    .card { background: #fff; border-radius: 14px; padding: 20px; margin-bottom: 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); border: 1px solid #e2e8f0; }
+    h1 { font-size: 1.35rem; margin-bottom: 6px; }
+    h2 { font-size: 1.1rem; margin-bottom: 14px; color: #1e293b; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; }
+    label { display: block; font-size: 0.85rem; font-weight: 600; margin: 10px 0 4px; color: #334155; }
+    input, select, textarea { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem; }
+    .row { display: flex; gap: 10px; }
+    .row > div { flex: 1; }
+    button { padding: 11px 16px; border: none; border-radius: 8px; font-size: 0.95rem; font-weight: 600; cursor: pointer; background: #2563eb; color: #fff; }
+    button:hover { background: #1d4ed8; }
+    .btn-green { background: #16a34a; width: 100%; font-size: 1.05rem; padding: 14px; }
+    .btn-green:hover { background: #15803d; }
+    .btn-red { background: #dc2626; padding: 6px 10px; font-size: 0.8rem; }
+    .btn-gray { background: #64748b; padding: 6px 10px; font-size: 0.8rem; }
+    .hidden { display: none; }
+    .msg { padding: 12px; border-radius: 8px; margin-bottom: 14px; font-size: 0.9rem; font-weight: 500; }
+    .ok { background: #dcfce7; color: #166534; }
+    .err { background: #fee2e2; color: #991b1b; }
+    .chip { display: inline-flex; align-items: center; gap: 6px; background: #e2e8f0; padding: 6px 12px; border-radius: 20px; font-size: 0.85rem; margin: 4px; font-weight: 600; }
+    .chip span { cursor: pointer; color: #dc2626; font-weight: bold; }
+    .prod-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px; border: 1px solid #e2e8f0; border-radius: 10px; margin-bottom: 10px; background: #f8fafc; }
+    .prod-meta { flex: 1; min-width: 0; }
+    .prod-title { font-weight: 700; font-size: 0.98rem; }
+    .prod-sub { font-size: 0.82rem; color: #64748b; }
+    .prod-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div id="bildirim" class="msg hidden"></div>
+
+  <!-- GİRİŞ EKRANI -->
+  <div id="login-box" class="card">
+    <h1>🔐 Menü Yönetim Paneli</h1>
+    <p style="font-size:0.88rem; color:#64748b; margin-bottom:12px;">Menüyü düzenlemek için GitHub Personal Access Token bilginizi girin.</p>
+    <label>GitHub Kullanıcı Adı</label>
+    <input type="text" id="in-user" value="fyildiz1974" />
+    <label>Depo (Repository) Adı</label>
+    <input type="text" id="in-repo" value="qr-images" />
+    <label>GitHub Token (ghp_...)</label>
+    <input type="password" id="in-token" placeholder="ghp_..." />
+    <button style="width:100%; margin-top:14px;" onclick="girisYap()">Giriş Yap ve Menüyü Yükle</button>
+  </div>
+
+  <!-- YÖNETİM PANELİ -->
+  <div id="panel-box" class="hidden">
+    <div class="topbar">
+      <h1>🍽️ Menü Yönetimi</h1>
+      <div style="display:flex; gap:8px;">
+        <a href="index.html" target="_blank" style="text-decoration:none; background:#0f172a; color:#fff; padding:8px 12px; border-radius:8px; font-size:0.85rem; font-weight:600;">Menüyü Gör ↗</a>
+        <button class="btn-gray" onclick="cikisYap()">Çıkış</button>
+      </div>
+    </div>
+
+    <!-- GENEL BİLGİLER -->
+    <div class="card">
+      <h2>1. İşletme Bilgileri</h2>
+      <label>Restoran / İşletme Adı</label>
+      <input type="text" id="rest-ad" />
+      <label>Alt Başlık / Açıklama</label>
+      <input type="text" id="rest-aciklama" />
+    </div>
+
+    <!-- KATEGORİLER -->
+    <div class="card">
+      <h2>2. Kategoriler</h2>
+      <div id="kat-listesi" style="margin-bottom:10px;"></div>
+      <div class="row">
+        <div><input type="text" id="yeni-kat" placeholder="Yeni kategori adı (Örn: Soğuk İçecekler)" /></div>
+        <div style="flex:0 0 auto;"><button onclick="kategoriEkle()">+ Ekle</button></div>
+      </div>
+    </div>
+
+    <!-- ÜRÜN EKLE / DÜZENLE -->
+    <div class="card">
+      <h2 id="form-baslik">3. Yeni Ürün Ekle</h2>
+      <input type="hidden" id="edit-id" value="" />
+      <div class="row">
+        <div>
+          <label>Kategori</label>
+          <select id="u-kat"></select>
+        </div>
+        <div>
+          <label>Fiyat</label>
+          <input type="text" id="u-fiyat" placeholder="Örn: 180 ₺" />
+        </div>
+      </div>
+      <label>Ürün Adı</label>
+      <input type="text" id="u-ad" placeholder="Örn: Karışık Izgara" />
+      <label>Açıklama (İsteğe bağlı)</label>
+      <textarea id="u-aciklama" rows="2" placeholder="İçindekiler veya porsiyon bilgisi..."></textarea>
+      <label>Ürün Görseli (İsteğe bağlı - Otomatik sıkıştırılır)</label>
+      <input type="file" id="u-dosya" accept="image/png, image/jpeg, image/webp" />
+      <input type="hidden" id="u-mevcut-gorsel" value="" />
+      <div style="display:flex; gap:8px; margin-top:14px;">
+        <button id="btn-urun-kaydet" style="flex:1;" onclick="urunKaydet()">Ürünü Listeye Ekle</button>
+        <button id="btn-iptal" class="btn-gray hidden" onclick="formuSifirla()">İptal</button>
+      </div>
+    </div>
+
+    <!-- MEVCUT ÜRÜNLER -->
+    <div class="card">
+      <h2>4. Mevcut Ürünler (<span id="urun-sayisi">0</span>)</h2>
+      <div id="urun-listesi"></div>
+    </div>
+
+    <!-- YAYINLA BUTONU -->
+    <button class="btn-green" onclick="degisiklikleriYayinla()">💾 Tüm Değişiklikleri Canlı Menüye Kaydet</button>
+  </div>
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+{
+    "restoranAdi": "Lezzet Durağı",
+    "aciklama": "Taze ve günlük hazırlanan özel lezzetlerimiz",
+    "kategoriler": [
+        "Kahvaltılar",
+        "Ana Yemekler",
+        "Tatlılar",
+        "İçecekler"
+    ],
+    "urunler": [
+        {
+            "id": 1,
+            "kategori": "Kahvaltılar",
+            "ad": "Serpme Köy Kahvaltısı",
+            "aciklama": "Ezine peyniri, ev yapımı reçeller, sahanda yumurta, bal-kaymak ve sınırsız çay ile.",
+            "fiyat": "450 ₺",
+            "gorsel": "",
+            "stokta": true
+        },
+        {
+            "id": 2,
+            "kategori": "Ana Yemekler",
+            "ad": "Izgara Köfte",
+            "aciklama": "Özel baharatlarla harmanlanmış dana köfte, közlenmiş biber, domates ve pilav eşliğinde.",
+            "fiyat": "320 ₺",
+            "gorsel": "",
+            "stokta": true
+        },
+        {
+            "id": 3,
+            "kategori": "İçecekler",
+            "ad": "Taze Sıkılmış Portakal Suyu",
+            "aciklama": "Günlük sıkılmış %100 doğal portakal suyu (300 ml).",
+            "fiyat": "95 ₺",
+            "gorsel": "",
+            "stokta": true
+        }
+    ]
+}
