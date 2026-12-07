@@ -554,9 +554,9 @@ oldSpan.className = "old-price";
 oldSpan.textContent = u.fiyat;
 priceRow.appendChild(oldSpan);
 const newSpan = document.createElement("span");
-newSpan.className = "item-price promo-price";
-newSpan.textContent = u.indirimliFiyat;
-priceRow.appendChild(newSpan);
+        newSpan.className = "item-price promo-price";
+        newSpan.textContent = String(u.indirimliFiyat).includes("₺") ? u.indirimliFiyat : u.indirimliFiyat + " ₺";
+        priceRow.appendChild(newSpan);
 } else {
 const priceSpan = document.createElement("span");
 priceSpan.className = "item-price";
