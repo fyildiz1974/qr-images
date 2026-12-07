@@ -560,7 +560,7 @@ const newSpan = document.createElement("span");
 } else {
 const priceSpan = document.createElement("span");
 priceSpan.className = "item-price";
-priceSpan.textContent = u.fiyat;
+priceSpan.textContent = String(u.fiyat).includes("₺") ? u.fiyat : u.fiyat + " ₺";
 priceRow.appendChild(priceSpan);
 }
 card.appendChild(priceRow);
