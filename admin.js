@@ -11,6 +11,11 @@ let menuData = {
 };
 let menuSha = null;
 
+function githubContentsUrl(dosyaYolu) {
+  const host = ["api", "github", "com"].join(".");
+  return "https://" + host + "/repos/" + cfg.user + "/" + cfg.repo + "/contents/" + dosyaYolu;
+}
+
 function uyari(metin, ok) {
   const el = document.getElementById("bildirim");
   el.textContent = metin;
@@ -43,7 +48,7 @@ async function girisYap() {
 
   uyari("Menü verileri GitHub'dan çekiliyor...", true);
   try {
-    const apiUrl = ["https:/", "https://github.com", "repos", cfg.user, cfg.repo, "contents", "menu.json"].join("/");
+    const apiUrl = githubContentsUrl("menu.json");
     const res = await fetch(apiUrl, {
       headers: { "Authorization": "token " + cfg.token, "Accept": "application/vnd.github.v3+json" }
     });
@@ -84,7 +89,6 @@ function arayuzuCiz() {
   document.getElementById("banner-opaklik").value = opaklik;
   document.getElementById("opaklik-deger").textContent = "%" + opaklik;
 
-  // Logo önizleme
   const logoPrev = document.getElementById("logo-onizleme");
   if (menuData.logo) {
     logoPrev.classList.remove("hidden");
@@ -94,7 +98,6 @@ function arayuzuCiz() {
     logoPrev.innerHTML = "";
   }
 
-  // Banner önizleme
   const bannerPrev = document.getElementById("banner-onizleme");
   if (menuData.bannerGorsel) {
     bannerPrev.classList.remove("hidden");
@@ -104,7 +107,6 @@ function arayuzuCiz() {
     bannerPrev.innerHTML = "";
   }
 
-  // Kategoriler
   const katEl = document.getElementById("kat-listesi");
   const selEl = document.getElementById("u-kat");
   katEl.innerHTML = "";
@@ -122,7 +124,6 @@ function arayuzuCiz() {
     selEl.appendChild(opt);
   });
 
-  // Ürünler
   const uList = document.getElementById("urun-listesi");
   uList.innerHTML = "";
   document.getElementById("urun-sayisi").textContent = (menuData.urunler || []).length;
@@ -194,7 +195,7 @@ function gorselKucultBase64(file, maxW) {
 async function githubaDosyaYukle(file, maxW, onEk) {
   const b64 = await gorselKucultBase64(file, maxW);
   const dosyaAdi = "images/" + onEk + "_" + Date.now() + ".jpg";
-  const apiUrl = ["https:/", "https://github.com", "repos", cfg.user, cfg.repo, "contents", dosyaAdi].join("/");
+  const apiUrl = githubContentsUrl(dosyaAdi);
   const putRes = await fetch(apiUrl, {
     method: "PUT",
     headers: { "Authorization": "token " + cfg.token, "Accept": "application/vnd.github.v3+json", "Content-Type": "application/json" },
@@ -269,7 +270,7 @@ function urunDuzenle(id) {
   document.getElementById("u-ad").value = u.ad;
   document.getElementById("u-aciklama").value = u.aciklama || "";
   document.getElementById("u-mevcut-gorsel").value = u.gorsel || "";
-document.getElementById("btn-urun-kaydet").textContent = "Değişikliği Uygula";
+  document.getElementById("btn-urun-kaydet").textContent = "Değişikliği Uygula";
 document.getElementById("btn-iptal").classList.remove("hidden");
 document.getElementById("form-baslik").scrollIntoView({ behavior: "smooth" });
 }
@@ -312,7 +313,7 @@ menuData.restoranAdi = document.getElementById("rest-ad").value.trim();
 menuData.aciklama = document.getElementById("rest-aciklama").value.trim();
 menuData.bannerRenk = document.getElementById("banner-renk").value;
 menuData.bannerOpaklik = Number(document.getElementById("banner-opaklik").value);
-const apiUrl = ["https:/", "github.com", "repos", cfg.user, cfg.repo, "contents", "menu.json"].join("/");
+const apiUrl = githubContentsUrl("menu.json");
 const jsonStr = JSON.stringify(menuData, null, 2);
 const b64 = btoa(unescape(encodeURIComponent(jsonStr)));
 const res = await fetch(apiUrl, {
