@@ -1,450 +1,528 @@
 <!DOCTYPE html>
 <html lang="tr">
-
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Dijital Menü</title>
-    <style>
-        :root {
-            --bg: #f8fafc;
-            --card: #ffffff;
-            --text: #0f172a;
-            --muted: #64748b;
-            --primary: #d97706;
-            --primary-light: #fef3c7;
-            --border: #e2e8f0;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dijital Menü</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #d97706;
+      --primary-light: #fef3c7;
+      --border: #cbd5e1;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 50px;
+    }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+    /* HERO / HEADER */
+    header {
+      background-color: #0f172a;
+      background-size: cover;
+      background-position: center;
+      color: #fff;
+      padding: 42px 20px 36px;
+      text-align: center;
+      position: relative;
+    }
+    .header-inner {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .brand-logo {
+      width: 86px;
+      height: 86px;
+      border-radius: 18px;
+      object-fit: cover;
+      margin: 0 auto 14px;
+      display: block;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+      background: #fff;
+    }
+    header h1 {
+      font-size: 1.85rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.35);
+    }
+    header p {
+      font-size: 0.96rem;
+      color: rgba(255, 255, 255, 0.9);
+      margin-top: 6px;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.35);
+    }
 
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.5;
-            padding-bottom: 40px;
-        }
+    /* STICKY ARAMA VE KATEGORİLER */
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #e2e8f0;
+      padding: 12px 16px;
+    }
+    .search-box {
+      max-width: 720px;
+      margin: 0 auto 10px;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      background: #f8fafc;
+      outline: none;
+    }
+    .search-box input:focus {
+      background: #fff;
+      border-color: var(--primary);
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      max-width: 720px;
+      margin: 0 auto;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      white-space: nowrap;
+      padding: 8px 16px;
+      border-radius: 20px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
 
-        header {
-            background: linear-gradient(135deg, #1e293b, #0f172a);
-            color: #fff;
-            padding: 28px 20px 22px;
-            text-align: center;
-        }
+    /* LİSTE VE KARTLAR (MASAÜSTÜ VARSAYILAN) */
+    .container {
+      max-width: 720px;
+      margin: 18px auto 0;
+      padding: 0 16px;
+    }
+    .cat-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin: 26px 0 14px;
+      padding-left: 12px;
+      border-left: 4px solid var(--primary);
+      color: #0f172a;
+    }
+    .item-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+    }
+    .item-card.out-of-stock { opacity: 0.6; }
+    .item-info { flex: 1; min-width: 0; }
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .item-name { font-size: 1.06rem; font-weight: 700; color: var(--text); }
+    .badges { display: flex; gap: 6px; flex-wrap: wrap; }
+    .badge-out {
+      font-size: 0.74rem;
+      background: #fee2e2;
+      color: #b91c1c;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+    .badge-promo {
+      font-size: 0.74rem;
+      background: #dcfce7;
+      color: #15803d;
+      border: 1px solid #86efac;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+    .item-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .price-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+    .item-price {
+      display: inline-block;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 4px 12px;
+      border-radius: 8px;
+    }
+    .item-price.promo-price {
+      color: #15803d;
+      background: #dcfce7;
+    }
+    .old-price {
+      font-size: 0.9rem;
+      color: #94a3b8;
+      text-decoration: line-through;
+      font-weight: 600;
+    }
+    .item-img {
+      width: 96px;
+      height: 96px;
+      border-radius: 12px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid #e2e8f0;
+      cursor: zoom-in;
+      transition: transform 0.15s;
+    }
+    .item-img:active { transform: scale(0.97); }
 
-        header h1 {
-            font-size: 1.6rem;
-            font-weight: 700;
-            letter-spacing: -0.02em;
-        }
+    /* MOBİL AFİŞ DÜZENİ (< 640px) */
+    @media (max-width: 639px) {
+      .item-card {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 16px;
+        margin-bottom: 22px;
+        border: 1.5px solid #cbd5e1;
+        box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+      }
+      .item-info { display: contents; }
+      .item-header { order: 1; margin-bottom: 10px; }
+      .item-name { font-size: 1.12rem; }
+      .item-img {
+        order: 2;
+        width: 100%;
+        height: 215px;
+        border-radius: 12px;
+        margin-bottom: 12px;
+      }
+      .item-desc {
+        order: 3;
+        margin-top: 0;
+        font-size: 0.92rem;
+      }
+      .price-row {
+        order: 4;
+        margin-top: 14px;
+        padding-top: 12px;
+        border-top: 1px dashed #e2e8f0;
+      }
+    }
 
-        header p {
-            font-size: 0.9rem;
-            color: #cbd5e1;
-            margin-top: 6px;
-        }
+    .empty-msg, .loader-msg {
+      text-align: center;
+      color: var(--muted);
+      padding: 28px 10px;
+      font-size: 0.95rem;
+    }
 
-        .sticky-nav {
-            position: sticky;
-            top: 0;
-            z-index: 20;
-            background: rgba(255, 255, 255, 0.96);
-            backdrop-filter: blur(8px);
-            border-bottom: 1px solid var(--border);
-            padding: 12px 16px;
-        }
-
-        .search-box {
-            max-width: 680px;
-            margin: 0 auto 10px;
-        }
-
-        .search-box input {
-            width: 100%;
-            padding: 10px 14px;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            font-size: 0.95rem;
-            background: #f1f5f9;
-            outline: none;
-        }
-
-        .search-box input:focus {
-            background: #fff;
-            border-color: var(--primary);
-        }
-
-        .tabs {
-            display: flex;
-            gap: 8px;
-            overflow-x: auto;
-            max-width: 680px;
-            margin: 0 auto;
-            scrollbar-width: none;
-        }
-
-        .tabs::-webkit-scrollbar {
-            display: none;
-        }
-
-        .tab-btn {
-            white-space: nowrap;
-            padding: 8px 16px;
-            border-radius: 20px;
-            border: 1px solid var(--border);
-            background: #fff;
-            color: var(--text);
-            font-size: 0.88rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.15s;
-        }
-
-        .tab-btn.active {
-            background: var(--primary);
-            color: #fff;
-            border-color: var(--primary);
-        }
-
-        .container {
-            max-width: 680px;
-            margin: 18px auto 0;
-            padding: 0 16px;
-        }
-
-        .cat-title {
-            font-size: 1.15rem;
-            font-weight: 700;
-            margin: 22px 0 12px;
-            padding-left: 10px;
-            border-left: 4px solid var(--primary);
-        }
-
-        .item-card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 14px;
-            margin-bottom: 12px;
-            display: flex;
-            gap: 14px;
-            align-items: center;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
-        }
-
-        .item-card.out-of-stock {
-            opacity: 0.6;
-        }
-
-        .item-info {
-            flex: 1;
-            min-width: 0;
-        }
-
-        .item-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            gap: 8px;
-        }
-
-        .item-name {
-            font-size: 1.02rem;
-            font-weight: 700;
-            color: var(--text);
-        }
-
-        .badge-out {
-            font-size: 0.72rem;
-            background: #fee2e2;
-            color: #b91c1c;
-            padding: 2px 8px;
-            border-radius: 6px;
-            font-weight: 600;
-            white-space: nowrap;
-        }
-
-        .item-desc {
-            font-size: 0.86rem;
-            color: var(--muted);
-            margin-top: 4px;
-        }
-
-        .item-price {
-            display: inline-block;
-            margin-top: 10px;
-            font-size: 1rem;
-            font-weight: 700;
-            color: var(--primary);
-            background: var(--primary-light);
-            padding: 3px 10px;
-            border-radius: 8px;
-        }
-
-        .item-img {
-            width: 88px;
-            height: 88px;
-            border-radius: 10px;
-            object-fit: cover;
-            flex-shrink: 0;
-            border: 1px solid var(--border);
-            cursor: zoom-in;
-            transition: transform 0.15s;
-        }
-
-        .item-img:active {
-            transform: scale(0.96);
-        }
-
-        .empty-msg {
-            text-align: center;
-            color: var(--muted);
-            padding: 40px 10px;
-            font-size: 0.95rem;
-        }
-
-        /* MODAL (TAM EKRAN GÖRSEL) */
-        .modal-backdrop {
-            position: fixed;
-            inset: 0;
-            z-index: 100;
-            background: rgba(15, 23, 42, 0.88);
-            backdrop-filter: blur(4px);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-            animation: fadeIn 0.18s ease;
-        }
-
-        .modal-backdrop.open {
-            display: flex;
-        }
-
-        .modal-content {
-            position: relative;
-            max-width: 520px;
-            width: 100%;
-            background: #1e293b;
-            border-radius: 16px;
-            overflow: hidden;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-            text-align: center;
-        }
-
-        .modal-close {
-            position: absolute;
-            top: 12px;
-            right: 12px;
-            width: 38px;
-            height: 38px;
-            border-radius: 50%;
-            border: none;
-            background: rgba(15, 23, 42, 0.75);
-            color: #fff;
-            font-size: 1.3rem;
-            font-weight: bold;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .modal-content img {
-            width: 100%;
-            max-height: 70vh;
-            object-fit: contain;
-            background: #0f172a;
-            display: block;
-        }
-
-        .modal-caption {
-            padding: 14px 18px;
-            color: #fff;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            text-align: left;
-        }
-
-        .modal-title {
-            font-size: 1.05rem;
-            font-weight: 700;
-        }
-
-        .modal-price {
-            font-size: 1rem;
-            font-weight: 700;
-            color: #fbbf24;
-            white-space: nowrap;
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-            }
-
-            to {
-                opacity: 1;
-            }
-        }
-    </style>
+    /* MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-content {
+      position: relative;
+      max-width: 540px;
+      width: 100%;
+      background: #1e293b;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.45);
+    }
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(15, 23, 42, 0.8);
+      color: #fff;
+      font-size: 1.25rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .modal-content img {
+      width: 100%;
+      max-height: 70vh;
+      object-fit: contain;
+      background: #0f172a;
+      display: block;
+    }
+    .modal-caption {
+      padding: 14px 18px;
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .modal-title { font-size: 1.05rem; font-weight: 700; }
+    .modal-price { font-size: 1rem; font-weight: 700; color: #fbbf24; white-space: nowrap; }
+  </style>
 </head>
-
 <body>
 
-    <header>
-        <h1 id="restoran-adi">Menü Yükleniyor...</h1>
-        <p id="restoran-aciklama"></p>
-    </header>
+<header id="hero-header">
+  <div class="header-inner">
+    <img id="restoran-logo" class="brand-logo" src="" alt="Logo" style="display:none;" />
+    <h1 id="restoran-adi">Menü Yükleniyor...</h1>
+    <p id="restoran-aciklama"></p>
+  </div>
+</header>
 
-    <div class="sticky-nav">
-        <div class="search-box">
-            <input type="text" id="arama" placeholder="🔍 Menüde ürün veya içerik ara..." oninput="filtrele()" />
-        </div>
-        <div class="tabs" id="kategori-tabs"></div>
+<div class="sticky-nav">
+  <div class="search-box">
+    <input type="text" id="arama" placeholder="🔍 Menüde ürün veya içerik ara..." oninput="filtreSifirlaVeCiz()" />
+  </div>
+  <div class="tabs" id="kategori-tabs"></div>
+</div>
+
+<div class="container" id="menu-listesi"></div>
+<div id="scroll-sentinel" class="loader-msg" style="display:none;">Daha fazla ürün yükleniyor...</div>
+
+<!-- TAM EKRAN GÖRSEL MODALI -->
+<div class="modal-backdrop" id="gorsel-modal" onclick="modalKapat()">
+  <div class="modal-content" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="modalKapat()" aria-label="Kapat">✕</button>
+    <img id="modal-img" src="" alt="" />
+    <div class="modal-caption">
+      <div class="modal-title" id="modal-baslik"></div>
+      <div class="modal-price" id="modal-fiyat"></div>
     </div>
+  </div>
+</div>
 
-    <div class="container" id="menu-listesi"></div>
+<script>
+  let menuVerisi = { restoranAdi: "", aciklama: "", kategoriler: [], urunler: [] };
+  let seciliKategori = "Tümü";
+  let filtrelenmisListe = [];
+  let gosterilenAdet = 0;
+  let sonCizilenKategori = "";
+  const ILK_ADET = 10;
+  const ARTIS_ADET = 5;
 
-    <!-- TAM EKRAN GÖRSEL MODALI -->
-    <div class="modal-backdrop" id="gorsel-modal" onclick="modalKapat(event)">
-        <div class="modal-content" onclick="event.stopPropagation()">
-            <button class="modal-close" onclick="modalKapat()" aria-label="Kapat">✕</button>
-            <img id="modal-img" src="" alt="" />
-            <div class="modal-caption">
-                <div class="modal-title" id="modal-baslik"></div>
-                <div class="modal-price" id="modal-fiyat"></div>
-            </div>
-        </div>
-    </div>
+  function hexToRgba(hex, alpha) {
+    const clean = (hex || "#0f172a").replace("#", "");
+    const r = parseInt(clean.substring(0, 2), 16) || 15;
+    const g = parseInt(clean.substring(2, 4), 16) || 23;
+    const b = parseInt(clean.substring(4, 6), 16) || 42;
+    return "rgba(" + r + "," + g + "," + b + "," + alpha + ")";
+  }
 
-    <script>
-        let menuVerisi = { restoranAdi: "", aciklama: "", kategoriler: [], urunler: [] };
-        let seciliKategori = "Tümü";
+  function indirimOraniHesapla(normal, indirimli) {
+    const n = parseFloat(String(normal).replace(/[^0-9.,]/g, "").replace(",", "."));
+    const i = parseFloat(String(indirimli).replace(/[^0-9.,]/g, "").replace(",", "."));
+    if (n > 0 && i > 0 && i < n) {
+      const yuzde = Math.round(((n - i) / n) * 100);
+      if (yuzde > 0) return "%" + yuzde + " İndirim";
+    }
+    return "Kampanya";
+  }
 
-        async function menuyuYukle() {
-            try {
-                const res = await fetch("menu.json?v=" + Date.now());
-                if (!res.ok) throw new Error("Menü verisi okunamadı.");
-                menuVerisi = await res.json();
+  async function menuyuYukle() {
+    try {
+      const res = await fetch("menu.json?v=" + Date.now());
+      if (!res.ok) throw new Error("Menü okunamadı.");
+      menuVerisi = await res.json();
 
-                document.title = menuVerisi.restoranAdi || "Dijital Menü";
-                document.getElementById("restoran-adi").textContent = menuVerisi.restoranAdi || "Menü";
-                document.getElementById("restoran-aciklama").textContent = menuVerisi.aciklama || "";
+      document.title = menuVerisi.restoranAdi || "Dijital Menü";
+      document.getElementById("restoran-adi").textContent = menuVerisi.restoranAdi || "Menü";
+      document.getElementById("restoran-aciklama").textContent = menuVerisi.aciklama || "";
 
-                sekmeleriOlustur();
-                filtrele();
-            } catch (err) {
-                document.getElementById("menu-listesi").innerHTML =
-                    '<div class="empty-msg">Menü şu anda yüklenemiyor. Lütfen sayfayı yenileyin.</div>';
-            }
-        }
-
-        function sekmeleriOlustur() {
-            const tabsEl = document.getElementById("kategori-tabs");
-            const tumKategoriler = ["Tümü"].concat(menuVerisi.kategoriler || []);
-            tabsEl.innerHTML = "";
-
-            tumKategoriler.forEach(function (kat) {
-                const btn = document.createElement("button");
-                btn.className = "tab-btn" + (kat === seciliKategori ? " active" : "");
-                btn.textContent = kat;
-                btn.onclick = function () {
-                    seciliKategori = kat;
-                    sekmeleriOlustur();
-                    filtrele();
-                };
-                tabsEl.appendChild(btn);
-            });
-        }
-
-        function filtrele() {
-            const aranan = document.getElementById("arama").value.toLowerCase().trim();
-            const listeEl = document.getElementById("menu-listesi");
-            listeEl.innerHTML = "";
-
-            const urunler = menuVerisi.urunler || [];
-            const kategoriler = seciliKategori === "Tümü" ? (menuVerisi.kategoriler || []) : [seciliKategori];
-            let toplamGosterilen = 0;
-
-            kategoriler.forEach(function (kat) {
-                const katUrunleri = urunler.filter(function (u) {
-                    const katUygun = u.kategori === kat;
-                    const aramaUygun = !aranan ||
-                        (u.ad && u.ad.toLowerCase().includes(aranan)) ||
-                        (u.aciklama && u.aciklama.toLowerCase().includes(aranan));
-                    return katUygun && aramaUygun;
-                });
-
-                if (katUrunleri.length > 0) {
-                    const baslik = document.createElement("h2");
-                    baslik.className = "cat-title";
-                    baslik.textContent = kat;
-                    listeEl.appendChild(baslik);
-
-                    katUrunleri.forEach(function (u) {
-                        toplamGosterilen++;
-                        const card = document.createElement("div");
-                        card.className = "item-card" + (u.stokta === false ? " out-of-stock" : "");
-
-                        const stokBadge = u.stokta === false ? '<span class="badge-out">Tükendi</span>' : "";
-
-                        const infoDiv = document.createElement("div");
-                        infoDiv.className = "item-info";
-                        infoDiv.innerHTML =
-                            '<div class="item-header">' +
-                            '<div class="item-name">' + u.ad + '</div>' +
-                            stokBadge +
-                            '</div>' +
-                            (u.aciklama ? '<div class="item-desc">' + u.aciklama + '</div>' : '') +
-                            '<div class="item-price">' + u.fiyat + '</div>';
-
-                        card.appendChild(infoDiv);
-
-                        if (u.gorsel && u.gorsel.trim() !== "") {
-                            const img = document.createElement("img");
-                            img.className = "item-img";
-                            img.src = u.gorsel;
-                            img.alt = u.ad;
-                            img.loading = "lazy";
-                            img.onclick = function () {
-                                modalAc(u.gorsel, u.ad, u.fiyat);
-                            };
-                            card.appendChild(img);
-                        }
-
-                        listeEl.appendChild(card);
-                    });
-                }
-            });
-
-            if (toplamGosterilen === 0) {
-                listeEl.innerHTML = 'Aramanıza uygun ürün bulunamadı.';
-            }
-        }
-        function modalAc(src, ad, fiyat) {
-            document.getElementById("modal-img").src = src;
-            document.getElementById("modal-baslik").textContent = ad;
-            document.getElementById("modal-fiyat").textContent = fiyat;
-            document.getElementById("gorsel-modal").classList.add("open");
-            document.body.style.overflow = "hidden";
-        }
-        function modalKapat() {
-            document.getElementById("gorsel-modal").classList.remove("open");
-            document.getElementById("modal-img").src = "";
-            document.body.style.overflow = "";
-        }
-        document.addEventListener("keydown", function (e) {
-            if (e.key === "Escape") modalKapat();
-        });
-        menuyuYukle();
+// Logo ayarı
+const logoEl = document.getElementById("restoran-logo");
+if (menuVerisi.logo && menuVerisi.logo.trim() !== "") {
+logoEl.src = menuVerisi.logo;
+logoEl.style.display = "block";
+} else {
+logoEl.style.display = "none";
+}
+// Banner ve Renk/Opaklık Kaplama ayarı
+const headerEl = document.getElementById("hero-header");
+const renk = menuVerisi.bannerRenk || "#0f172a";
+const opaklik = menuVerisi.bannerOpaklik !== undefined ? Number(menuVerisi.bannerOpaklik) / 100 : 0.75;
+const rgba = hexToRgba(renk, opaklik);
+if (menuVerisi.bannerGorsel && menuVerisi.bannerGorsel.trim() !== "") {
+headerEl.style.backgroundImage = "linear-gradient(" + rgba + ", " + rgba + "), url('" + menuVerisi.bannerGorsel + "')";
+} else {
+headerEl.style.backgroundColor = renk;
+}
+sekmeleriOlustur();
+filtreSifirlaVeCiz();
+} catch (err) {
+document.getElementById("menu-listesi").innerHTML =
+'Menü şu anda yüklenemiyor. Lütfen sayfayı yenileyin.';
+}
+}
+function sekmeleriOlustur() {
+const tabsEl = document.getElementById("kategori-tabs");
+const tumKategoriler = ["Tümü"].concat(menuVerisi.kategoriler || []);
+tabsEl.innerHTML = "";
+tumKategoriler.forEach(function (kat) {
+const btn = document.createElement("button");
+btn.className = "tab-btn" + (kat === seciliKategori ? " active" : "");
+btn.textContent = kat;
+btn.onclick = function () {
+seciliKategori = kat;
+sekmeleriOlustur();
+filtreSifirlaVeCiz();
+};
+tabsEl.appendChild(btn);
+});
+}
+function filtreSifirlaVeCiz() {
+const aranan = document.getElementById("arama").value.toLowerCase().trim();
+const urunler = menuVerisi.urunler || [];
+const kategoriler = seciliKategori === "Tümü" ? (menuVerisi.kategoriler || []) : [seciliKategori];
+filtrelenmisListe = [];
+kategoriler.forEach(function (kat) {
+urunler.forEach(function (u) {
+if (u.kategori === kat) {
+const aramaUygun = !aranan ||
+(u.ad && u.ad.toLowerCase().includes(aranan)) ||
+(u.aciklama && u.aciklama.toLowerCase().includes(aranan));
+if (aramaUygun) filtrelenmisListe.push(u);
+}
+});
+});
+document.getElementById("menu-listesi").innerHTML = "";
+gosterilenAdet = 0;
+sonCizilenKategori = "";
+if (filtrelenmisListe.length === 0) {
+document.getElementById("menu-listesi").innerHTML = 'Aramanıza uygun ürün bulunamadı.';
+document.getElementById("scroll-sentinel").style.display = "none";
+return;
+}
+sonrakiPartiyiCiz(ILK_ADET);
+}
+function sonrakiPartiyiCiz(adet) {
+const listeEl = document.getElementById("menu-listesi");
+const hedef = Math.min(gosterilenAdet + adet, filtrelenmisListe.length);
+for (let i = gosterilenAdet; i < hedef; i++) {
+const u = filtrelenmisListe[i];
+if (u.kategori !== sonCizilenKategori) {
+sonCizilenKategori = u.kategori;
+const baslik = document.createElement("h2");
+baslik.className = "cat-title";
+baslik.textContent = u.kategori;
+listeEl.appendChild(baslik);
+}
+const card = document.createElement("div");
+card.className = "item-card" + (u.stokta === false ? " out-of-stock" : "");
+const indirimliMi = u.indirimliFiyat && u.indirimliFiyat.trim() !== "";
+const aktifFiyat = indirimliMi ? u.indirimliFiyat : u.fiyat;
+let badgesHtml = '';
+if (indirimliMi) {
+badgesHtml += '🔥 ' + indirimOraniHesapla(u.fiyat, u.indirimliFiyat) + '';
+}
+if (u.stokta === false) {
+badgesHtml += 'Tükendi';
+}
+badgesHtml += '';
+let fiyatHtml = '';
+if (indirimliMi) {
+fiyatHtml += '' + u.fiyat + '';
+fiyatHtml += '' + u.indirimliFiyat + '';
+} else {
+fiyatHtml += '' + u.fiyat + '';
+}
+fiyatHtml += '';
+const infoDiv = document.createElement("div");
+infoDiv.className = "item-info";
+infoDiv.innerHTML =
+'' +
+'' + u.ad + '' +
+badgesHtml +
+'' +
+(u.aciklama ? '' + u.aciklama + '' : '') +
+fiyatHtml;
+card.appendChild(infoDiv);
+if (u.gorsel && u.gorsel.trim() !== "") {
+const img = document.createElement("img");
+img.className = "item-img";
+img.src = u.gorsel;
+img.alt = u.ad;
+img.loading = "lazy";
+img.onclick = function () {
+modalAc(u.gorsel, u.ad, aktifFiyat);
+};
+card.appendChild(img);
+}
+listeEl.appendChild(card);
+}
+gosterilenAdet = hedef;
+const sentinel = document.getElementById("scroll-sentinel");
+sentinel.style.display = gosterilenAdet < filtrelenmisListe.length ? "block" : "none";
+}
+// Infinite Scroll Gözlemcisi
+const observer = new IntersectionObserver(function (entries) {
+if (entries[0].isIntersecting && gosterilenAdet < filtrelenmisListe.length) {
+sonrakiPartiyiCiz(ARTIS_ADET);
+}
+}, { rootMargin: "150px" });
+observer.observe(document.getElementById("scroll-sentinel"));
+function modalAc(src, ad, fiyat) {
+document.getElementById("modal-img").src = src;
+document.getElementById("modal-baslik").textContent = ad;
+document.getElementById("modal-fiyat").textContent = fiyat;
+document.getElementById("gorsel-modal").classList.add("open");
+document.body.style.overflow = "hidden";
+}
+function modalKapat() {
+document.getElementById("gorsel-modal").classList.remove("open");
+document.getElementById("modal-img").src = "";
+document.body.style.overflow = "";
+}
+document.addEventListener("keydown", function (e) {
+if (e.key === "Escape") modalKapat();
+});
+menuyuYukle();
     </script>
 </body>
 
