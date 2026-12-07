@@ -193,6 +193,12 @@
             object-fit: cover;
             flex-shrink: 0;
             border: 1px solid var(--border);
+            cursor: zoom-in;
+            transition: transform 0.15s;
+        }
+
+        .item-img:active {
+            transform: scale(0.96);
         }
 
         .empty-msg {
@@ -200,6 +206,93 @@
             color: var(--muted);
             padding: 40px 10px;
             font-size: 0.95rem;
+        }
+
+        /* MODAL (TAM EKRAN GÖRSEL) */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background: rgba(15, 23, 42, 0.88);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            animation: fadeIn 0.18s ease;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-content {
+            position: relative;
+            max-width: 520px;
+            width: 100%;
+            background: #1e293b;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            text-align: center;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(15, 23, 42, 0.75);
+            color: #fff;
+            font-size: 1.3rem;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content img {
+            width: 100%;
+            max-height: 70vh;
+            object-fit: contain;
+            background: #0f172a;
+            display: block;
+        }
+
+        .modal-caption {
+            padding: 14px 18px;
+            color: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            text-align: left;
+        }
+
+        .modal-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+        }
+
+        .modal-price {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #fbbf24;
+            white-space: nowrap;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
         }
     </style>
 </head>
@@ -219,6 +312,18 @@
     </div>
 
     <div class="container" id="menu-listesi"></div>
+
+    <!-- TAM EKRAN GÖRSEL MODALI -->
+    <div class="modal-backdrop" id="gorsel-modal" onclick="modalKapat(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="modalKapat()" aria-label="Kapat">✕</button>
+            <img id="modal-img" src="" alt="" />
+            <div class="modal-caption">
+                <div class="modal-title" id="modal-baslik"></div>
+                <div class="modal-price" id="modal-fiyat"></div>
+            </div>
+        </div>
+    </div>
 
     <script>
         let menuVerisi = { restoranAdi: "", aciklama: "", kategoriler: [], urunler: [] };
@@ -289,23 +394,31 @@
                         const card = document.createElement("div");
                         card.className = "item-card" + (u.stokta === false ? " out-of-stock" : "");
 
-                        let gorselHtml = "";
-                        if (u.gorsel && u.gorsel.trim() !== "") {
-                            gorselHtml = '<img class="item-img" src="' + u.gorsel + '" alt="' + u.ad + '" loading="lazy" />';
-                        }
-
                         const stokBadge = u.stokta === false ? '<span class="badge-out">Tükendi</span>' : "";
 
-                        card.innerHTML =
-                            '<div class="item-info">' +
+                        const infoDiv = document.createElement("div");
+                        infoDiv.className = "item-info";
+                        infoDiv.innerHTML =
                             '<div class="item-header">' +
                             '<div class="item-name">' + u.ad + '</div>' +
                             stokBadge +
                             '</div>' +
                             (u.aciklama ? '<div class="item-desc">' + u.aciklama + '</div>' : '') +
-                            '<div class="item-price">' + u.fiyat + '</div>' +
-                            '</div>' +
-                            gorselHtml;
+                            '<div class="item-price">' + u.fiyat + '</div>';
+
+                        card.appendChild(infoDiv);
+
+                        if (u.gorsel && u.gorsel.trim() !== "") {
+                            const img = document.createElement("img");
+                            img.className = "item-img";
+                            img.src = u.gorsel;
+                            img.alt = u.ad;
+                            img.loading = "lazy";
+                            img.onclick = function () {
+                                modalAc(u.gorsel, u.ad, u.fiyat);
+                            };
+                            card.appendChild(img);
+                        }
 
                         listeEl.appendChild(card);
                     });
@@ -313,10 +426,24 @@
             });
 
             if (toplamGosterilen === 0) {
-                listeEl.innerHTML = '<div class="empty-msg">Aramanıza uygun ürün bulunamadı.</div>';
+                listeEl.innerHTML = 'Aramanıza uygun ürün bulunamadı.';
             }
         }
-
+        function modalAc(src, ad, fiyat) {
+            document.getElementById("modal-img").src = src;
+            document.getElementById("modal-baslik").textContent = ad;
+            document.getElementById("modal-fiyat").textContent = fiyat;
+            document.getElementById("gorsel-modal").classList.add("open");
+            document.body.style.overflow = "hidden";
+        }
+        function modalKapat() {
+            document.getElementById("gorsel-modal").classList.remove("open");
+            document.getElementById("modal-img").src = "";
+            document.body.style.overflow = "";
+        }
+        document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape") modalKapat();
+        });
         menuyuYukle();
     </script>
 </body>
