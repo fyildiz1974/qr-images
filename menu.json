@@ -1,6 +1,10 @@
 {
   "restoranAdi": "Devran Döner",
   "aciklama": "Taze ve günlük hazırlanan özel lezzetlerimiz",
+  "logo": "images/logo_1796642954129.jpg",
+  "bannerGorsel": "images/banner_1796642955721.jpg",
+  "bannerRenk": "#0f172a",
+  "bannerOpaklik": 75,
   "kategoriler": [
     "Kahvaltılar",
     "Ana Yemekler",
@@ -14,6 +18,7 @@
       "ad": "Serpme Köy Kahvaltısı",
       "aciklama": "Ezine peyniri, ev yapımı reçeller, sahanda yumurta, bal-kaymak ve sınırsız çay ile.",
       "fiyat": "450 ₺",
+      "indirimliFiyat": "200",
       "gorsel": "images/urun_1796632945075.jpg",
       "stokta": true
     },
