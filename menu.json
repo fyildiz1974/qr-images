@@ -112,6 +112,16 @@
       "indirimliFiyat": "",
       "gorsel": "images/urun_1796721537307.jpg",
       "stokta": true
+    },
+    {
+      "id": 1796721591454,
+      "kategori": "Tatlılar",
+      "ad": "Sütlaç",
+      "aciklama": "Sütlaç tatlısı",
+      "fiyat": "100",
+      "indirimliFiyat": "",
+      "gorsel": "images/urun_1796721589512.jpg",
+      "stokta": true
     }
   ]
 }
