@@ -3,8 +3,8 @@
   "aciklama": "Taze ve günlük hazırlanan özel lezzetlerimiz",
   "logo": "images/logo_1796718201314.jpg",
   "bannerGorsel": "images/banner_1796718203031.jpg",
-  "bannerRenk": "#ffd500",
-  "bannerOpaklik": 0,
+  "bannerRenk": "#60030e",
+  "bannerOpaklik": 90,
   "kategoriler": [
     "Tavuk Döner",
     "Et Döner",
