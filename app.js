@@ -79,7 +79,6 @@ function altBilgiOlustur() {
     icerikVar = true;
     html += '<div class="wifi-box"><div class="wifi-info">';
     if (d.wifiAd) html += '<strong>📶 Wi-Fi: ' + d.wifiAd + '</strong>';
-    if (d.wifiSifre) html += '<span>Şifre: ' + d.wifiSifre + '</span>';
     html += '</div>';
     if (d.wifiSifre) {
       html += '<button class="btn-copy" id="btn-wifi-copy" onclick="wifiKopyala()">Şifreyi Kopyala</button>';
