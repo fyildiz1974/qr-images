@@ -19,7 +19,8 @@
     "Et Döner",
     "Izgara",
     "Tatlılar",
-    "İçecekler"
+    "İçecekler",
+    "Menüler"
   ],
   "urunler": [
     {
@@ -270,6 +271,16 @@
       "fiyat": "300",
       "indirimliFiyat": "",
       "gorsel": "images/urun_1796751469494.jpg",
+      "stokta": true
+    },
+    {
+      "id": 1796751667811,
+      "kategori": "Menüler",
+      "ad": "Öğrenci Menü",
+      "aciklama": "Ekmek Arası Tavuk Döner + Küçük Ayran + Puding",
+      "fiyat": "190",
+      "indirimliFiyat": "",
+      "gorsel": "",
       "stokta": true
     }
   ]
