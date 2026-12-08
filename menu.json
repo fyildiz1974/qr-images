@@ -122,6 +122,16 @@
       "indirimliFiyat": "",
       "gorsel": "images/urun_1796721589512.jpg",
       "stokta": true
+    },
+    {
+      "id": 1796721653908,
+      "kategori": "İçecekler",
+      "ad": "Ayran",
+      "aciklama": "Soğuk ayran.",
+      "fiyat": "50",
+      "indirimliFiyat": "",
+      "gorsel": "images/urun_1796721652033.jpg",
+      "stokta": true
     }
   ]
 }
