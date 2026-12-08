@@ -92,6 +92,16 @@
       "indirimliFiyat": "",
       "gorsel": "images/urun_1796721300880.jpg",
       "stokta": true
+    },
+    {
+      "id": 1796721419759,
+      "kategori": "Izgara",
+      "ad": "Sucuk Dürüm",
+      "aciklama": "Dürüm arası sucuk",
+      "fiyat": "250",
+      "indirimliFiyat": "",
+      "gorsel": "images/urun_1796721418209.jpg",
+      "stokta": true
     }
   ]
 }
