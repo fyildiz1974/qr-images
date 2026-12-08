@@ -22,6 +22,16 @@
       "indirimliFiyat": "S",
       "gorsel": "images/urun_1796719973819.jpg",
       "stokta": true
+    },
+    {
+      "id": 1796720112792,
+      "kategori": "Tavuk Döner",
+      "ad": "Tavuk Yoğurtlu Beyti",
+      "aciklama": "Yoğurtlu tavuk beyti",
+      "fiyat": "280",
+      "indirimliFiyat": "",
+      "gorsel": "images/urun_1796720110983.jpg",
+      "stokta": true
     }
   ]
 }
