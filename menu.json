@@ -102,6 +102,16 @@
       "indirimliFiyat": "",
       "gorsel": "images/urun_1796721418209.jpg",
       "stokta": true
+    },
+    {
+      "id": 1796721539265,
+      "kategori": "Tatlılar",
+      "ad": "Ekler Puding",
+      "aciklama": "Eker puding tatlısı",
+      "fiyat": "100",
+      "indirimliFiyat": "",
+      "gorsel": "images/urun_1796721537307.jpg",
+      "stokta": true
     }
   ]
 }
