@@ -107,7 +107,6 @@ function arayuzuCiz() {
   document.getElementById("banner-opaklik").value = opaklik;
   document.getElementById("opaklik-deger").textContent = "%" + opaklik;
 
-  // İletişim ve Wi-Fi kutularını doldur
   document.getElementById("wifi-ad").value = menuData.wifiAd || "";
   document.getElementById("wifi-sifre").value = menuData.wifiSifre || "";
   document.getElementById("iletisim-tel").value = menuData.telefon || "";
@@ -177,10 +176,33 @@ function arayuzuCiz() {
   });
 }
 
-function gorselKaldir(alan) {
+async function githubDosyaSil(dosyaYolu) {
+  if (!dosyaYolu || !dosyaYolu.startsWith("images/")) return;
+  try {
+    const apiUrl = githubContentsUrl(dosyaYolu);
+    const headers = { "Authorization": "token " + cfg.token, "Accept": "application/vnd.github.v3+json", "Content-Type": "application/json" };
+    const getRes = await fetch(apiUrl, { headers: headers });
+    if (!getRes.ok) return;
+    const info = await getRes.json();
+    await fetch(apiUrl, {
+      method: "DELETE",
+      headers: headers,
+      body: JSON.stringify({ message: "Eski gorsel silindi: " + dosyaYolu, sha: info.sha })
+    });
+  } catch (e) {
+    // Sessizce geç
+  }
+}
+
+async function gorselKaldir(alan) {
+  const eskiYol = menuData[alan];
   menuData[alan] = "";
   arayuzuCiz();
-  uyari("Görsel kaldırıldı. Kalıcı olması için en alttaki Kaydet butonuna basın.", true);
+  if (eskiYol) {
+    uyari("Eski görsel depodan siliniyor...", true);
+    await githubDosyaSil(eskiYol);
+  }
+  uyari("Görsel kaldırıldı ve depodan silindi. Kalıcı olması için Kaydet butonuna basın.", true);
 }
 
 function kategoriEkle() {
@@ -244,34 +266,36 @@ async function urunKaydet() {
   const editId = document.getElementById("edit-id").value;
 
   if (!ad || !fiyat || !kategori) return uyari("Ürün adı, kategori ve normal fiyat zorunludur.", false);
-
-  let gorselYolu = document.getElementById("u-mevcut-gorsel").value;
-
-  if (dosyaInput.files.length > 0) {
-    uyari("Ürün görseli yükleniyor, lütfen bekleyin...", true);
-    try {
-      gorselYolu = await githubaDosyaYukle(dosyaInput.files[0], 800, "urun");
-    } catch (err) {
-      return uyari("Görsel yükleme hatası: " + err.message, false);
-    }
-  }
-
-  if (editId) {
-    const idx = menuData.urunler.findIndex(function (x) { return x.id == editId; });
-    if (idx > -1) {
-      menuData.urunler[idx] = {
-        id: Number(editId),
-        kategori: kategori,
-        ad: ad,
-        aciklama: aciklama,
-        fiyat: fiyat,
-        indirimliFiyat: indirimliFiyat,
-        gorsel: gorselYolu,
-        stokta: menuData.urunler[idx].stokta !== false
-      };
-    }
-  } else {
-    menuData.urunler.push({
+const eskiGorsel = document.getElementById("u-mevcut-gorsel").value;
+let gorselYolu = eskiGorsel;
+if (dosyaInput.files.length > 0) {
+uyari("Yeni ürün görseli yükleniyor, lütfen bekleyin...", true);
+try {
+gorselYolu = await githubaDosyaYukle(dosyaInput.files[0], 800, "urun");
+// Eski görsel varsa depodan otomatik sil
+if (eskiGorsel && eskiGorsel !== gorselYolu) {
+await githubDosyaSil(eskiGorsel);
+}
+} catch (err) {
+return uyari("Görsel yükleme hatası: " + err.message, false);
+}
+}
+if (editId) {
+const idx = menuData.urunler.findIndex(function (x) { return x.id == editId; });
+if (idx > -1) {
+menuData.urunler[idx] = {
+id: Number(editId),
+kategori: kategori,
+ad: ad,
+aciklama: aciklama,
+fiyat: fiyat,
+indirimliFiyat: indirimliFiyat,
+gorsel: gorselYolu,
+stokta: menuData.urunler[idx].stokta !== false
+};
+}
+} else {
+menuData.urunler.push({
 id: Date.now(),
 kategori: kategori,
 ad: ad,
@@ -284,7 +308,7 @@ stokta: true
 }
 formuSifirla();
 arayuzuCiz();
-uyari("Ürün listeye eklendi. Canlıya almak için en alttaki 'Tüm Değişiklikleri Canlı Menüye Kaydet' butonuna basın.", true);
+uyari("Ürün güncellendi (eski görsel temizlendi). Canlıya almak için 'Tüm Değişiklikleri Canlı Menüye Kaydet' butonuna basın.", true);
 }
 function urunDuzenle(id) {
 const u = menuData.urunler.find(function (x) { return x.id === id; });
@@ -318,29 +342,75 @@ const u = menuData.urunler.find(function (x) { return x.id === id; });
 if (u) u.stokta = u.stokta === false ? true : false;
 arayuzuCiz();
 }
-function urunSil(id) {
-if (!confirm("Bu ürünü silmek istediğinize emin misiniz?")) return;
+async function urunSil(id) {
+if (!confirm("Bu ürünü ve görselini silmek istediğinize emin misiniz?")) return;
+const hedef = menuData.urunler.find(function (x) { return x.id === id; });
+if (hedef && hedef.gorsel) {
+uyari("Ürün görseli depodan siliniyor...", true);
+await githubDosyaSil(hedef.gorsel);
+}
 menuData.urunler = menuData.urunler.filter(function (x) { return x.id !== id; });
 arayuzuCiz();
+uyari("Ürün ve görseli silindi. Kalıcı olması için Kaydet butonuna basın.", true);
+}
+async function kullanilmayanGorselleriTemizle() {
+if (!confirm("Aktif menüde kullanılmayan tüm eski görseller GitHub deposundan kalıcı olarak silinecek. Onaylıyor musunuz?")) return;
+uyari("Depodaki görseller taranıyor, lütfen bekleyin...", true);
+try {
+const aktifSet = new Set();
+if (menuData.logo) aktifSet.add(menuData.logo);
+if (menuData.bannerGorsel) aktifSet.add(menuData.bannerGorsel);
+(menuData.urunler || []).forEach(function (u) {
+if (u.gorsel) aktifSet.add(u.gorsel);
+});
+const listUrl = githubContentsUrl("images");
+const headers = { "Authorization": "token " + cfg.token, "Accept": "application/vnd.github.v3+json", "Content-Type": "application/json" };
+const res = await fetch(listUrl, { headers: headers });
+if (!res.ok) return uyari("images klasörü okunamadı (" + res.status + ")", false);
+const dosyalar = await res.json();
+let silinenSayisi = 0;
+for (let i = 0; i < dosyalar.length; i++) {
+const f = dosyalar[i];
+if (f.type === "file" && !aktifSet.has(f.path)) {
+uyari("Temizleniyor: " + f.name + " (" + (silinenSayisi + 1) + ")...", true);
+const delRes = await fetch(githubContentsUrl(f.path), {
+method: "DELETE",
+headers: headers,
+body: JSON.stringify({ message: "Kullanilmayan gorsel temizlendi: " + f.name, sha: f.sha })
+});
+if (delRes.ok) silinenSayisi++;
+}
+}
+if (silinenSayisi === 0) {
+uyari("✨ Depo zaten temiz! Kullanılmayan dosya bulunamadı.", true);
+} else {
+uyari("🧹 Temizlik tamamlandı! Toplam " + silinenSayisi + " kullanılmayan eski görsel depodan silindi.", true);
+}
+} catch (e) {
+uyari("Temizlik sırasında hata: " + e.message, false);
+}
 }
 async function degisiklikleriYayinla() {
 uyari("Görseller ve menü değişiklikleri kaydediliyor, lütfen bekleyin...", true);
 try {
 const logoDosya = document.getElementById("logo-dosya");
 if (logoDosya.files.length > 0) {
+const eskiLogo = menuData.logo;
 menuData.logo = await githubaDosyaYukle(logoDosya.files[0], 400, "logo");
 logoDosya.value = "";
+if (eskiLogo && eskiLogo !== menuData.logo) await githubDosyaSil(eskiLogo);
 }
 const bannerDosya = document.getElementById("banner-dosya");
 if (bannerDosya.files.length > 0) {
+const eskiBanner = menuData.bannerGorsel;
 menuData.bannerGorsel = await githubaDosyaYukle(bannerDosya.files[0], 1400, "banner");
 bannerDosya.value = "";
+if (eskiBanner && eskiBanner !== menuData.bannerGorsel) await githubDosyaSil(eskiBanner);
 }
 menuData.restoranAdi = document.getElementById("rest-ad").value.trim();
 menuData.aciklama = document.getElementById("rest-aciklama").value.trim();
 menuData.bannerRenk = document.getElementById("banner-renk").value;
 menuData.bannerOpaklik = Number(document.getElementById("banner-opaklik").value);
-// İletişim ve Wi-Fi değerlerini kaydet
 menuData.wifiAd = document.getElementById("wifi-ad").value.trim();
 menuData.wifiSifre = document.getElementById("wifi-sifre").value.trim();
 menuData.telefon = document.getElementById("iletisim-tel").value.trim();
