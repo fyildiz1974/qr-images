@@ -393,6 +393,16 @@
       "indirimliFiyat": "",
       "gorsel": "",
       "stokta": true
+    },
+    {
+      "id": 1796753329894,
+      "kategori": "Devran Menü",
+      "ad": "Devran 6-9 Kişilik Menü",
+      "aciklama": "Tavuk Dürüm + Küçük Ayran + Puding",
+      "fiyat": "Kişi Başı 250",
+      "indirimliFiyat": "",
+      "gorsel": "",
+      "stokta": true
     }
   ]
 }
