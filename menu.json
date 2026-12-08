@@ -6,38 +6,21 @@
   "bannerRenk": "#ffd500",
   "bannerOpaklik": 0,
   "kategoriler": [
-    "Kahvaltılar",
-    "Ana Yemekler",
+    "Tavuk Döner",
+    "Et Döner",
+    "Izgara",
     "Tatlılar",
     "İçecekler"
   ],
   "urunler": [
     {
-      "id": 1,
-      "kategori": "Kahvaltılar",
-      "ad": "Serpme Köy Kahvaltısı",
-      "aciklama": "Ezine peyniri, ev yapımı reçeller, sahanda yumurta, bal-kaymak ve sınırsız çay ile.",
-      "fiyat": "450 ₺",
-      "indirimliFiyat": "200",
-      "gorsel": "images/urun_1796632945075.jpg",
-      "stokta": true
-    },
-    {
-      "id": 2,
-      "kategori": "Ana Yemekler",
-      "ad": "Izgara Köfte",
-      "aciklama": "Özel baharatlarla harmanlanmış dana köfte, közlenmiş biber, domates ve pilav eşliğinde.",
-      "fiyat": "320 ₺",
-      "gorsel": "images/urun_1796633333563.jpg",
-      "stokta": false
-    },
-    {
-      "id": 3,
-      "kategori": "İçecekler",
-      "ad": "Taze Sıkılmış Portakal Suyu",
-      "aciklama": "Günlük sıkılmış %100 doğal portakal suyu (300 ml).",
-      "fiyat": "95 ₺",
-      "gorsel": "images/urun_1796633358263.jpg",
+      "id": 1796719975516,
+      "kategori": "Tavuk Döner",
+      "ad": "Tavuk Sade Kes",
+      "aciklama": "Sade tavuk döneri",
+      "fiyat": "250",
+      "indirimliFiyat": "S",
+      "gorsel": "images/urun_1796719973819.jpg",
       "stokta": true
     }
   ]
