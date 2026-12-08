@@ -276,9 +276,29 @@
     {
       "id": 1796751667811,
       "kategori": "Menüler",
-      "ad": "Öğrenci Menü",
-      "aciklama": "Ekmek Arası Tavuk Döner + Küçük Ayran + Puding",
+      "ad": "Devran Öğrenci Menü",
+      "aciklama": "Ekmek Arası Tavuk Döner + Açık Ayran + Puding",
       "fiyat": "190",
+      "indirimliFiyat": "",
+      "gorsel": "",
+      "stokta": true
+    },
+    {
+      "id": 1796751810073,
+      "kategori": "Menüler",
+      "ad": "Devran Öğrenci Menü Hatay",
+      "aciklama": "Hatay Tavuk Dürüm + Açık Ayran + Puding",
+      "fiyat": "250",
+      "indirimliFiyat": "",
+      "gorsel": "",
+      "stokta": true
+    },
+    {
+      "id": 1796751868747,
+      "kategori": "Menüler",
+      "ad": "Devran Öğrenci Menü Zurna",
+      "aciklama": "Zurna Tavuk Dürüm + Açık Ayran + Puding",
+      "fiyat": "300",
       "indirimliFiyat": "",
       "gorsel": "",
       "stokta": true
