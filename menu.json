@@ -32,6 +32,16 @@
       "indirimliFiyat": "",
       "gorsel": "images/urun_1796720110983.jpg",
       "stokta": true
+    },
+    {
+      "id": 1796720499954,
+      "kategori": "Tavuk Döner",
+      "ad": "Tavuk Soslu Beyti",
+      "aciklama": "Soslu tavuk beyti",
+      "fiyat": "280",
+      "indirimliFiyat": "",
+      "gorsel": "images/urun_1796720498009.jpg",
+      "stokta": true
     }
   ]
 }
