@@ -163,16 +163,6 @@
       "stokta": true
     },
     {
-      "id": 1796747599276,
-      "kategori": "Tavuk Döner",
-      "ad": "Ekmek Arası Tavuk Döner",
-      "aciklama": "",
-      "fiyat": "140",
-      "indirimliFiyat": "",
-      "gorsel": "images/urun_1796747596177.jpg",
-      "stokta": true
-    },
-    {
       "id": 1796748158731,
       "kategori": "Tavuk Döner",
       "ad": "Ekmek Arası",
@@ -180,6 +170,16 @@
       "fiyat": "140",
       "indirimliFiyat": "",
       "gorsel": "images/urun_1796748156553.jpg",
+      "stokta": true
+    },
+    {
+      "id": 1796748295485,
+      "kategori": "Tavuk Döner",
+      "ad": "Lavaş",
+      "aciklama": "",
+      "fiyat": "220",
+      "indirimliFiyat": "",
+      "gorsel": "images/urun_1796748292747.jpg",
       "stokta": true
     }
   ]
