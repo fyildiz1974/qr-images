@@ -42,6 +42,26 @@
       "indirimliFiyat": "",
       "gorsel": "images/urun_1796720585878.jpg",
       "stokta": true
+    },
+    {
+      "id": 1796720863035,
+      "kategori": "Et Döner",
+      "ad": "Et Sade Kes",
+      "aciklama": "Sade kes et döneri",
+      "fiyat": "360",
+      "indirimliFiyat": "",
+      "gorsel": "images/urun_1796720860881.jpg",
+      "stokta": true
+    },
+    {
+      "id": 1796721002284,
+      "kategori": "Et Döner",
+      "ad": "Et İskender",
+      "aciklama": "İskender usulü et döneri",
+      "fiyat": "400",
+      "indirimliFiyat": "",
+      "gorsel": "images/urun_1796721000183.jpg",
+      "stokta": true
     }
   ]
 }
