@@ -62,6 +62,16 @@
       "indirimliFiyat": "",
       "gorsel": "images/urun_1796721000183.jpg",
       "stokta": true
+    },
+    {
+      "id": 1796721092908,
+      "kategori": "Et Döner",
+      "ad": "Et Pilav Üstü",
+      "aciklama": "Pilav üstü et döner",
+      "fiyat": "380",
+      "indirimliFiyat": "",
+      "gorsel": "images/urun_1796721090893.jpg",
+      "stokta": true
     }
   ]
 }
