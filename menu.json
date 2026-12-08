@@ -343,6 +343,36 @@
       "indirimliFiyat": "",
       "gorsel": "",
       "stokta": true
+    },
+    {
+      "id": 1796752896170,
+      "kategori": "Devran Menü",
+      "ad": "Süper Devran 2 li  Menü",
+      "aciklama": "2 Tavuk Zurna + 2 Büyük Ayran + 2 Puding",
+      "fiyat": "730",
+      "indirimliFiyat": "",
+      "gorsel": "",
+      "stokta": true
+    },
+    {
+      "id": 1796752935714,
+      "kategori": "Devran Menü",
+      "ad": "Süper Devran 3 lü Menü",
+      "aciklama": "3 Tavuk Zurna + 3 Büyük Ayran + 3 Puding",
+      "fiyat": "1080",
+      "indirimliFiyat": "",
+      "gorsel": "",
+      "stokta": true
+    },
+    {
+      "id": 1796752996198,
+      "kategori": "Devran Menü",
+      "ad": "Süper Devran 4 lü Menü",
+      "aciklama": "4 Tavuk Zurna + 4 Büyük Ayran + 4 Puding",
+      "fiyat": "1400",
+      "indirimliFiyat": "",
+      "gorsel": "",
+      "stokta": true
     }
   ]
 }
