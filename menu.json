@@ -142,6 +142,16 @@
       "indirimliFiyat": "",
       "gorsel": "images/urun_1796721716554.jpg",
       "stokta": true
+    },
+    {
+      "id": 1796721804985,
+      "kategori": "İçecekler",
+      "ad": "Su 0.5 Ml",
+      "aciklama": "05 ml. su",
+      "fiyat": "15",
+      "indirimliFiyat": "",
+      "gorsel": "images/urun_1796721803359.jpg",
+      "stokta": true
     }
   ]
 }
