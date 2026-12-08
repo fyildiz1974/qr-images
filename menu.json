@@ -181,6 +181,16 @@
       "indirimliFiyat": "",
       "gorsel": "images/urun_1796748292747.jpg",
       "stokta": true
+    },
+    {
+      "id": 1796748481932,
+      "kategori": "Tavuk Döner",
+      "ad": "Zurna Dürüm",
+      "aciklama": "",
+      "fiyat": "250",
+      "indirimliFiyat": "",
+      "gorsel": "images/urun_1796748479579.jpg",
+      "stokta": true
     }
   ]
 }
