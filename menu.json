@@ -456,6 +456,16 @@
       "indirimliFiyat": "",
       "gorsel": "",
       "stokta": true
+    },
+    {
+      "id": 1796754322341,
+      "kategori": "İçecekler",
+      "ad": "Çay",
+      "aciklama": "",
+      "fiyat": "20",
+      "indirimliFiyat": "",
+      "gorsel": "images/urun_1796754319867.jpg",
+      "stokta": true
     }
   ]
 }
