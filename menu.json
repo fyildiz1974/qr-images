@@ -231,6 +231,46 @@
       "indirimliFiyat": "",
       "gorsel": "images/urun_1796750480041.jpg",
       "stokta": true
+    },
+    {
+      "id": 1796751363282,
+      "kategori": "Izgara",
+      "ad": "Köfte Ekmek",
+      "aciklama": "Ekmek Arası Köfte",
+      "fiyat": "240",
+      "indirimliFiyat": "",
+      "gorsel": "images/urun_1796751360922.jpg",
+      "stokta": true
+    },
+    {
+      "id": 1796751413126,
+      "kategori": "Izgara",
+      "ad": "Tombik Köfte",
+      "aciklama": "Tombik Pide Arası Köfte",
+      "fiyat": "250",
+      "indirimliFiyat": "",
+      "gorsel": "images/urun_1796751409923.jpg",
+      "stokta": true
+    },
+    {
+      "id": 1796751443801,
+      "kategori": "Izgara",
+      "ad": "Lavaş Köfte",
+      "aciklama": "Lavaş Arası Köfte",
+      "fiyat": "250",
+      "indirimliFiyat": "",
+      "gorsel": "images/urun_1796751440613.jpg",
+      "stokta": true
+    },
+    {
+      "id": 1796751472656,
+      "kategori": "Izgara",
+      "ad": "Islama Köfte",
+      "aciklama": "",
+      "fiyat": "300",
+      "indirimliFiyat": "",
+      "gorsel": "images/urun_1796751469494.jpg",
+      "stokta": true
     }
   ]
 }
