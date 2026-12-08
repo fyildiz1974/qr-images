@@ -302,6 +302,16 @@
       "indirimliFiyat": "",
       "gorsel": "",
       "stokta": true
+    },
+    {
+      "id": 1796752032507,
+      "kategori": "Menüler",
+      "ad": "Devran Öğrenci Menü Tombik",
+      "aciklama": "Tombik Pide Arası Tavuk Döner + Açık Ayran + Puding",
+      "fiyat": "210",
+      "indirimliFiyat": "",
+      "gorsel": "",
+      "stokta": true
     }
   ]
 }
