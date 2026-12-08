@@ -436,6 +436,26 @@
       "indirimliFiyat": "",
       "gorsel": "",
       "stokta": true
+    },
+    {
+      "id": 1796754096737,
+      "kategori": "Supra Devran Menü",
+      "ad": "Devran Supra Devran Menü Hatay",
+      "aciklama": "Çift Lavaşlı Hatay Dürüm + Açık Ayran + Puding",
+      "fiyat": "340",
+      "indirimliFiyat": "",
+      "gorsel": "",
+      "stokta": true
+    },
+    {
+      "id": 1796754144131,
+      "kategori": "Supra Devran Menü",
+      "ad": "Devran Supra Menü Zurna",
+      "aciklama": "Çift Lavaşlı Zurna Dürüm + Açık Ayran + Puding",
+      "fiyat": "380",
+      "indirimliFiyat": "",
+      "gorsel": "",
+      "stokta": true
     }
   ]
 }
