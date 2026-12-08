@@ -403,6 +403,16 @@
       "indirimliFiyat": "",
       "gorsel": "",
       "stokta": true
+    },
+    {
+      "id": 1796753384002,
+      "kategori": "Devran Menü",
+      "ad": "Devran 6-9 Kişilik Menü Zurna",
+      "aciklama": "Tavuk Zurna + Küçük Ayran + Puding",
+      "fiyat": "Kişi Başı 335",
+      "indirimliFiyat": "",
+      "gorsel": "",
+      "stokta": true
     }
   ]
 }
