@@ -139,7 +139,7 @@
       "aciklama": "Soğuk ayran.",
       "fiyat": "50",
       "indirimliFiyat": "",
-      "gorsel": "images/urun_1796721652033.jpg",
+      "gorsel": "images/urun_1796750455378.jpg",
       "stokta": true
     },
     {
@@ -220,6 +220,16 @@
       "fiyat": "60",
       "indirimliFiyat": "",
       "gorsel": "images/urun_1796750305133.jpg",
+      "stokta": true
+    },
+    {
+      "id": 1796750481979,
+      "kategori": "İçecekler",
+      "ad": "Küçük Ayran",
+      "aciklama": "",
+      "fiyat": "40",
+      "indirimliFiyat": "",
+      "gorsel": "images/urun_1796750480041.jpg",
       "stokta": true
     }
   ]
