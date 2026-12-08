@@ -82,6 +82,16 @@
       "indirimliFiyat": "",
       "gorsel": "images/urun_1796721175001.jpg",
       "stokta": true
+    },
+    {
+      "id": 1796721302715,
+      "kategori": "Izgara",
+      "ad": "Sucuk Tombik Pide",
+      "aciklama": "Tombik pide arası sucuk",
+      "fiyat": "250",
+      "indirimliFiyat": "",
+      "gorsel": "images/urun_1796721300880.jpg",
+      "stokta": true
     }
   ]
 }
