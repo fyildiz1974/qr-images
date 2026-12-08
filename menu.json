@@ -201,6 +201,16 @@
       "indirimliFiyat": "",
       "gorsel": "images/urun_1796748511114.jpg",
       "stokta": true
+    },
+    {
+      "id": 1796748611824,
+      "kategori": "Tavuk Döner",
+      "ad": "Tombik Pide",
+      "aciklama": "",
+      "fiyat": "160",
+      "indirimliFiyat": "",
+      "gorsel": "images/urun_1796748609525.jpg",
+      "stokta": true
     }
   ]
 }
