@@ -6,6 +6,15 @@ let menuData = {
   bannerGorsel: "",
   bannerRenk: "#0f172a",
   bannerOpaklik: 75,
+  wifiAd: "",
+  wifiSifre: "",
+  telefon: "",
+  whatsapp: "",
+  instagram: "",
+  googleYorum: "",
+  konumLink: "",
+  calismaSaatleri: "",
+  adresNot: "",
   kategoriler: [],
   urunler: []
 };
@@ -66,6 +75,15 @@ async function girisYap() {
       bannerGorsel: "",
       bannerRenk: "#0f172a",
       bannerOpaklik: 75,
+      wifiAd: "",
+      wifiSifre: "",
+      telefon: "",
+      whatsapp: "",
+      instagram: "",
+      googleYorum: "",
+      konumLink: "",
+      calismaSaatleri: "",
+      adresNot: "",
       kategoriler: [],
       urunler: []
     }, parsed);
@@ -88,6 +106,17 @@ function arayuzuCiz() {
   const opaklik = menuData.bannerOpaklik !== undefined ? menuData.bannerOpaklik : 75;
   document.getElementById("banner-opaklik").value = opaklik;
   document.getElementById("opaklik-deger").textContent = "%" + opaklik;
+
+  // İletişim ve Wi-Fi kutularını doldur
+  document.getElementById("wifi-ad").value = menuData.wifiAd || "";
+  document.getElementById("wifi-sifre").value = menuData.wifiSifre || "";
+  document.getElementById("iletisim-tel").value = menuData.telefon || "";
+  document.getElementById("iletisim-wa").value = menuData.whatsapp || "";
+  document.getElementById("iletisim-ig").value = menuData.instagram || "";
+  document.getElementById("iletisim-yorum").value = menuData.googleYorum || "";
+  document.getElementById("iletisim-konum").value = menuData.konumLink || "";
+  document.getElementById("iletisim-saat").value = menuData.calismaSaatleri || "";
+  document.getElementById("iletisim-adres").value = menuData.adresNot || "";
 
   const logoPrev = document.getElementById("logo-onizleme");
   if (menuData.logo) {
@@ -243,39 +272,37 @@ async function urunKaydet() {
     }
   } else {
     menuData.urunler.push({
-      id: Date.now(),
-      kategori: kategori,
-      ad: ad,
-      aciklama: aciklama,
-      fiyat: fiyat,
-      indirimliFiyat: indirimliFiyat,
-      gorsel: gorselYolu,
-      stokta: true
-    });
-  }
-
-  formuSifirla();
-  arayuzuCiz();
-  uyari("Ürün listeye eklendi. Canlıya almak için en alttaki 'Tüm Değişiklikleri Canlı Menüye Kaydet' butonuna basın.", true);
+id: Date.now(),
+kategori: kategori,
+ad: ad,
+aciklama: aciklama,
+fiyat: fiyat,
+indirimliFiyat: indirimliFiyat,
+gorsel: gorselYolu,
+stokta: true
+});
 }
-
+formuSifirla();
+arayuzuCiz();
+uyari("Ürün listeye eklendi. Canlıya almak için en alttaki 'Tüm Değişiklikleri Canlı Menüye Kaydet' butonuna basın.", true);
+}
 function urunDuzenle(id) {
-  const u = menuData.urunler.find(function (x) { return x.id === id; });
-  if (!u) return;
-  document.getElementById("form-baslik").textContent = "Ürünü Düzenle";
-  document.getElementById("edit-id").value = u.id;
-  document.getElementById("u-kat").value = u.kategori;
-  document.getElementById("u-fiyat").value = u.fiyat;
-  document.getElementById("u-indirimli").value = u.indirimliFiyat || "";
-  document.getElementById("u-ad").value = u.ad;
-  document.getElementById("u-aciklama").value = u.aciklama || "";
-  document.getElementById("u-mevcut-gorsel").value = u.gorsel || "";
-  document.getElementById("btn-urun-kaydet").textContent = "Değişikliği Uygula";
+const u = menuData.urunler.find(function (x) { return x.id === id; });
+if (!u) return;
+document.getElementById("form-baslik").textContent = "Ürünü Düzenle";
+document.getElementById("edit-id").value = u.id;
+document.getElementById("u-kat").value = u.kategori;
+document.getElementById("u-fiyat").value = u.fiyat;
+document.getElementById("u-indirimli").value = u.indirimliFiyat || "";
+document.getElementById("u-ad").value = u.ad;
+document.getElementById("u-aciklama").value = u.aciklama || "";
+document.getElementById("u-mevcut-gorsel").value = u.gorsel || "";
+document.getElementById("btn-urun-kaydet").textContent = "Değişikliği Uygula";
 document.getElementById("btn-iptal").classList.remove("hidden");
 document.getElementById("form-baslik").scrollIntoView({ behavior: "smooth" });
 }
 function formuSifirla() {
-document.getElementById("form-baslik").textContent = "3. Yeni Ürün Ekle";
+document.getElementById("form-baslik").textContent = "4. Yeni Ürün Ekle";
 document.getElementById("edit-id").value = "";
 document.getElementById("u-ad").value = "";
 document.getElementById("u-fiyat").value = "";
@@ -313,13 +340,23 @@ menuData.restoranAdi = document.getElementById("rest-ad").value.trim();
 menuData.aciklama = document.getElementById("rest-aciklama").value.trim();
 menuData.bannerRenk = document.getElementById("banner-renk").value;
 menuData.bannerOpaklik = Number(document.getElementById("banner-opaklik").value);
+// İletişim ve Wi-Fi değerlerini kaydet
+menuData.wifiAd = document.getElementById("wifi-ad").value.trim();
+menuData.wifiSifre = document.getElementById("wifi-sifre").value.trim();
+menuData.telefon = document.getElementById("iletisim-tel").value.trim();
+menuData.whatsapp = document.getElementById("iletisim-wa").value.trim();
+menuData.instagram = document.getElementById("iletisim-ig").value.trim();
+menuData.googleYorum = document.getElementById("iletisim-yorum").value.trim();
+menuData.konumLink = document.getElementById("iletisim-konum").value.trim();
+menuData.calismaSaatleri = document.getElementById("iletisim-saat").value.trim();
+menuData.adresNot = document.getElementById("iletisim-adres").value.trim();
 const apiUrl = githubContentsUrl("menu.json");
 const jsonStr = JSON.stringify(menuData, null, 2);
 const b64 = btoa(unescape(encodeURIComponent(jsonStr)));
 const res = await fetch(apiUrl, {
 method: "PUT",
 headers: { "Authorization": "token " + cfg.token, "Accept": "application/vnd.github.v3+json", "Content-Type": "application/json" },
-body: JSON.stringify({ message: "Menu ve tasarim guncellendi", content: b64, sha: menuSha })
+body: JSON.stringify({ message: "Menu ve iletisim bilgileri guncellendi", content: b64, sha: menuSha })
 });
 if (!res.ok) return uyari("Kaydetme hatası (" + res.status + ")", false);
 const resJson = await res.json();
