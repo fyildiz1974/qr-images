@@ -191,6 +191,16 @@
       "indirimliFiyat": "",
       "gorsel": "images/urun_1796748479579.jpg",
       "stokta": true
+    },
+    {
+      "id": 1796748512719,
+      "kategori": "Tavuk Döner",
+      "ad": "Hatay Dürüm",
+      "aciklama": "",
+      "fiyat": "220",
+      "indirimliFiyat": "",
+      "gorsel": "images/urun_1796748511114.jpg",
+      "stokta": true
     }
   ]
 }
