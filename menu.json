@@ -20,7 +20,9 @@
     "Izgara",
     "Tatlılar",
     "İçecekler",
-    "Menüler"
+    "Menüler",
+    "Devran Menüler",
+    "Öğrenci Menü"
   ],
   "urunler": [
     {
@@ -275,7 +277,7 @@
     },
     {
       "id": 1796751667811,
-      "kategori": "Menüler",
+      "kategori": "Öğrenci Menü",
       "ad": "Devran Öğrenci Menü",
       "aciklama": "Ekmek Arası Tavuk Döner + Açık Ayran + Puding",
       "fiyat": "190",
@@ -285,7 +287,7 @@
     },
     {
       "id": 1796751810073,
-      "kategori": "Menüler",
+      "kategori": "Öğrenci Menü",
       "ad": "Devran Öğrenci Menü Hatay",
       "aciklama": "Hatay Tavuk Dürüm + Açık Ayran + Puding",
       "fiyat": "250",
@@ -295,7 +297,7 @@
     },
     {
       "id": 1796751868747,
-      "kategori": "Menüler",
+      "kategori": "Öğrenci Menü",
       "ad": "Devran Öğrenci Menü Zurna",
       "aciklama": "Zurna Tavuk Dürüm + Açık Ayran + Puding",
       "fiyat": "300",
@@ -305,7 +307,7 @@
     },
     {
       "id": 1796752032507,
-      "kategori": "Menüler",
+      "kategori": "Öğrenci Menü",
       "ad": "Devran Öğrenci Menü Tombik",
       "aciklama": "Tombik Pide Arası Tavuk Döner + Açık Ayran + Puding",
       "fiyat": "210",
