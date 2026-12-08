@@ -211,6 +211,16 @@
       "indirimliFiyat": "",
       "gorsel": "images/urun_1796748609525.jpg",
       "stokta": true
+    },
+    {
+      "id": 1796750307092,
+      "kategori": "İçecekler",
+      "ad": "Açık Ayran",
+      "aciklama": "",
+      "fiyat": "60",
+      "indirimliFiyat": "",
+      "gorsel": "images/urun_1796750305133.jpg",
+      "stokta": true
     }
   ]
 }
