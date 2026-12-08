@@ -37,6 +37,7 @@
     .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
     .preview-mini { display: flex; align-items: center; gap: 10px; margin-top: 6px; font-size: 0.82rem; color: #475569; }
     .preview-mini img { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; border: 1px solid #cbd5e1; }
+    .hint { font-size: 0.78rem; color: #64748b; margin-top: 2px; }
   </style>
 </head>
 <body>
@@ -66,7 +67,7 @@
       </div>
     </div>
 
-    <!-- GENEL BİLGİLER & BANNER -->
+    <!-- 1. GENEL BİLGİLER & BANNER -->
     <div class="card">
       <h2>1. İşletme & Banner Ayarları</h2>
       <label>Restoran / İşletme Adı</label>
@@ -99,9 +100,62 @@
       </div>
     </div>
 
-    <!-- KATEGORİLER -->
+    <!-- 2. İLETİŞİM, WI-FI VE ALT BİLGİLER -->
     <div class="card">
-      <h2>2. Kategoriler</h2>
+      <h2>2. İletişim, Wi-Fi & Sosyal Medya (Opsiyonel)</h2>
+      <p class="hint" style="margin-bottom:8px;">Yalnızca doldurduğunuz alanlar müşteri menüsünün en altında görünür; boş bıraktıklarınız gizlenir.</p>
+
+      <div class="row">
+        <div>
+          <label>Wi-Fi Ağ Adı (SSID)</label>
+          <input type="text" id="wifi-ad" placeholder="Örn: Restoran_Misafir" />
+        </div>
+        <div>
+          <label>Wi-Fi Şifresi (Tek tıkla kopyalanır)</label>
+          <input type="text" id="wifi-sifre" placeholder="Örn: lezzet2026" />
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label>Telefon Numarası (Arama Butonu)</label>
+          <input type="text" id="iletisim-tel" placeholder="Örn: +905551234567" />
+        </div>
+        <div>
+          <label>WhatsApp Numarası (Başında 90 ile)</label>
+          <input type="text" id="iletisim-wa" placeholder="Örn: 905551234567" />
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label>Instagram Kullanıcı Adı veya Linki</label>
+          <input type="text" id="iletisim-ig" placeholder="Örn: lezzetduragi veya tam link" />
+        </div>
+        <div>
+          <label>Google Yorum / Değerlendirme Linki</label>
+          <input type="text" id="iletisim-yorum" placeholder="https://g.page..." />
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label>Google Haritalar Konum Linki</label>
+          <input type="text" id="iletisim-konum" placeholder="https://google.com..." />
+        </div>
+        <div>
+          <label>Çalışma Saatleri</label>
+          <input type="text" id="iletisim-saat" placeholder="Örn: Her gün 09:00 - 23:00" />
+        </div>
+      </div>
+
+      <label>Adres / Alt Not (İsteğe bağlı)</label>
+      <input type="text" id="iletisim-adres" placeholder="Örn: Serdivan, Sakarya • Fiyatlarımıza KDV dahildir." />
+    </div>
+
+    <!-- 3. KATEGORİLER -->
+    <div class="card">
+      <h2>3. Kategoriler</h2>
       <div id="kat-listesi" style="margin-bottom:10px;"></div>
       <div class="row">
         <div><input type="text" id="yeni-kat" placeholder="Yeni kategori adı (Örn: Soğuk İçecekler)" /></div>
@@ -109,9 +163,9 @@
       </div>
     </div>
 
-    <!-- ÜRÜN EKLE / DÜZENLE -->
+    <!-- 4. ÜRÜN EKLE / DÜZENLE -->
     <div class="card">
-      <h2 id="form-baslik">3. Yeni Ürün Ekle</h2>
+      <h2 id="form-baslik">4. Yeni Ürün Ekle</h2>
       <input type="hidden" id="edit-id" value="" />
       <label>Kategori</label>
       <select id="u-kat"></select>
@@ -140,9 +194,9 @@
       </div>
     </div>
 
-    <!-- MEVCUT ÜRÜNLER -->
+    <!-- 5. MEVCUT ÜRÜNLER -->
     <div class="card">
-      <h2>4. Mevcut Ürünler (<span id="urun-sayisi">0</span>)</h2>
+      <h2>5. Mevcut Ürünler (<span id="urun-sayisi">0</span>)</h2>
       <div id="urun-listesi"></div>
     </div>
 
